@@ -63,43 +63,22 @@ export default function Home() {
         throw new Error('올바른 이메일 형식을 입력해주세요.');
       }
 
-      // 이메일 전송을 위한 mailto 링크 생성
-      const subject = encodeURIComponent(formData.title);
-      const body = encodeURIComponent(`
-제목: ${formData.title}
-이름/연락처: ${formData.name}
-이메일: ${formData.email}
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-메시지:
-${formData.message}
-      `);
-      
-      const mailtoLink = `mailto:jin9503744@jayoung.kr?subject=${subject}&body=${body}`;
-      
-      // 사용자의 기본 이메일 클라이언트로 이메일 전송 시도
-      const emailWindow = window.open(mailtoLink, '_blank');
-      
-      // 이메일 클라이언트가 열렸는지 확인
-      if (emailWindow) {
-        setSubmitStatus('success');
+      if (!response.ok) throw new Error('전송 실패');
+
+      setSubmitStatus('success');
+      setFormData({ title: '', name: '', email: '', message: '' });
+      localStorage.removeItem('contactFormData');
         
-        // 폼 초기화 및 로컬 스토리지 정리
-        setFormData({
-          title: '',
-          name: '',
-          email: '',
-          message: ''
-        });
-        localStorage.removeItem('contactFormData');
-        
-        // 5초 후 성공 메시지 숨기기
-        setTimeout(() => {
-          setSubmitStatus('idle');
-        }, 5000);
-      } else {
-        // 팝업이 차단된 경우 대체 방법 제공
-        throw new Error('이메일 클라이언트를 열 수 없습니다. 팝업 차단을 확인해주세요.');
-      }
+      // 5초 후 성공 메시지 숨기기
+      setTimeout(() => {
+        setSubmitStatus('idle');
+      }, 5000);
       
     } catch (error) {
       setSubmitStatus('error');
@@ -658,10 +637,10 @@ ${formData.message}
                 {/* 상태 메시지 */}
                 {submitStatus === 'success' && (
                   <div className="p-4 bg-green-500/20 border border-green-400/30 rounded-2xl text-green-400 text-center">
-                    ✅ 이메일 클라이언트가 열렸습니다. 메시지를 확인하고 전송해주세요!
+                    ✅ 메시지가 성공적으로 전송되었습니다!
                     <br />
                     <span className="text-sm text-green-300">
-                      만약 이메일 클라이언트가 열리지 않았다면, 수동으로 jin9503744@jayoung.kr로 메시지를 보내주세요.
+                      빠른 시일 내에 답변 드리겠습니다.
                     </span>
                   </div>
                 )}
@@ -1348,7 +1327,7 @@ ${formData.message}
                 <li>서울 서초구 남부순환로 2497</li>
                 <li>070-8211-1831</li>
                 <li>FAX: 0503-8379-4573</li>
-                <li>contact@freemind.co.kr</li>
+                <li>jin9503744@jayoung.kr</li>
               </ul>
             </div>
           </div>
