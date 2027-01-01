@@ -127,9 +127,16 @@ if (items.length === 0) throw new Error('공개할 실적이 0건이라 저장�
 // ── 실적: 매출 세금계산서 ──────────────────────────────
 const contractById = db.prepare('SELECT id, notice_number, notice_name, org_name, statement, itemization FROM contracts WHERE id = ?');
 const ledger = db.prepare(`
-  SELECT contract_id, doc_date, amount, party, item FROM doc_ledger
+  SELECT id, contract_id, doc_date, amount, party, item FROM doc_ledger
    WHERE kind = 'sales' ORDER BY doc_date DESC, id DESC
 `).all();
+
+// CORE 장부에서 다른 기관의 계약에 잘못 붙은 계산서는 연결을 끊고 거래처 기준으로 집계한다.
+// (98: 고려대 물리학과 노트북, 66: 고려대 식품공학과 노트북)
+const WRONG_LINKS = { 98: '노트북', 66: '노트북' };
+for (const row of ledger) {
+  if (WRONG_LINKS[row.id]) Object.assign(row, { contract_id: 0, item: row.item || WRONG_LINKS[row.id] });
+}
 
 // 국세청 매출자료와 대조해 CORE 장부에 빠진 계산서(수정·면세)를 채운다.
 // count 는 국세청의 같은 날짜·금액 건수이고, 장부에 이미 있는 만큼은 더하지 않는다.

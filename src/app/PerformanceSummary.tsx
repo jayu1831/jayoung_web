@@ -163,6 +163,7 @@ const SITE_NAMES: Record<string, string> = {
   etri_bid: 'ETRI(입찰공고)',
   starbill: '스타빌',
   koreauniversity: '고려대학교',
+  'korea-university': '고려대학교',
   sookmyung: '숙명여대',
   manual: '직접 등록',
 };
