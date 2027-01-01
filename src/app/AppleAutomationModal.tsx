@@ -27,6 +27,11 @@ const STEPS = [
     text: '담당자가 규격과 금액을 확인한 뒤에 입찰사이트에 투찰합니다.',
     sample: ['담당자 확인', '자동 투찰 실행'],
   },
+  {
+    title: '낙찰 후 통합 관리',
+    text: '낙찰된 건은 발주, 납품, 세금계산서, 입금 처리까지 한곳에서 관리합니다.',
+    sample: ['발주 → 납품', '세금계산서 → 입금 확인'],
+  },
 ];
 
 export default function AppleAutomationModal({ onClose, onCalendar }: { onClose: () => void; onCalendar: () => void }) {
@@ -42,9 +47,12 @@ export default function AppleAutomationModal({ onClose, onCalendar }: { onClose:
             ✕
           </button>
         </div>
-        <p className="text-white/60 text-sm leading-relaxed mb-6">
-          자유로운영혼 입찰시스템이 애플 제품 공고를 처리하는 흐름입니다. 단계를 누르면 가상의 예시 공고가 어떻게
-          처리되는지 볼 수 있습니다.
+        <p className="text-white/60 text-sm leading-relaxed mb-2">
+          애플 제품에 특화된 맞춤형 입찰 자동화 시스템입니다. 애플 관련 입찰정보를 수집·분석해 낙찰 가능한 금액을
+          선정하고 자동으로 입찰하며, 낙찰 후에는 발주와 납품, 세금계산서, 입금 처리까지 일괄 관리합니다.
+        </p>
+        <p className="text-white/40 text-xs mb-6">
+          단계를 누르면 가상의 예시 공고가 어떻게 처리되는지 볼 수 있습니다.
         </p>
 
         <ol className="space-y-2 mb-6">
