@@ -12,7 +12,7 @@ const db = new Database(process.env.BID_DB || 'C:/BID/shared.db', { readonly: tr
 
 const SITES = {
   ebiz4u: '이비즈포유', g2b: '나라장터', etri: 'ETRI(견적)', etri_bid: 'ETRI(입찰공고)', 'korea-university': '고려대학교',
-  koreauniversity: '고려대학교', sookmyung: '숙명여대', hanyang: '한양대학교', hanyang_bid: '한양대학교', starbill: '스타빌',
+  koreauniversity: '고려대학교', sookmyung: '숙명여대', hanyang: '한양대학교(견적)', hanyang_bid: '한양대학교(입찰공고)', starbill: '스타빌',
 };
 
 // CORE 자동 수집과 같은 포함·제외 키워드
