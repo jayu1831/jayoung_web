@@ -89,6 +89,117 @@ function Money({ value }: { value: number }) {
   );
 }
 
+type Row = { name: string; cells: { amount: number; count?: number }[] };
+
+// 행 이름 × 연도 표. 마지막 열은 연도 합계다.
+function Matrix({ title, head, rows, note }: { title: string; head: string; rows: Row[]; note: string }) {
+  const columns = years.map((_, i) => i).concat(years.length);
+  const withSum = rows.map((row) => ({
+    name: row.name,
+    cells: [
+      ...row.cells,
+      row.cells.reduce(
+        (sum, c) => ({ amount: sum.amount + c.amount, count: c.count === undefined ? undefined : (sum.count ?? 0) + c.count }),
+        { amount: 0 } as Row['cells'][number],
+      ),
+    ],
+  }));
+  const footer: Row = {
+    name: '합계',
+    cells: columns.map((i) =>
+      withSum.reduce(
+        (sum, row) => ({
+          amount: sum.amount + row.cells[i].amount,
+          count: row.cells[i].count === undefined ? undefined : (sum.count ?? 0) + row.cells[i].count!,
+        }),
+        { amount: 0 } as Row['cells'][number],
+      ),
+    ),
+  };
+  return (
+    <div>
+      <h3 className="text-white font-semibold mb-3">{title}</h3>
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs sm:text-sm tabular-nums whitespace-nowrap">
+          <thead className="text-white/60">
+            <tr className="border-b border-white/20">
+              <th className="py-2 pr-2 text-left font-normal">{head}</th>
+              {years.map((year) => (
+                <th key={year} className="py-2 px-1 sm:px-3 text-right font-normal">
+                  {year}년
+                </th>
+              ))}
+              <th className="py-2 px-1 sm:px-3 text-right font-normal">합계</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...withSum, footer].map((row) => (
+              <tr key={row.name} className="text-white border-b border-white/10 last:font-bold">
+                <td className="py-2 pr-2 whitespace-normal">{row.name}</td>
+                {row.cells.map((cell, i) => (
+                  <td key={i} className="py-2 px-1 sm:px-3 text-right align-top">
+                    {cell.amount ? <Money value={cell.amount} /> : '-'}
+                    {cell.count ? <span className="block text-[10px] sm:text-xs text-white/50">{cell.count}건</span> : null}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-white/50 text-xs mt-2">{note}</p>
+    </div>
+  );
+}
+
+// 제조사별 실적: 세금계산서 금액을 품목의 제조사별로 나눈 값. 합계가 작은 제조사는 한 줄로 묶는다.
+const OTHER_MAKER = '기타·미분류';
+const SMALL_MAKERS = '그 밖의 제조사';
+const makerRows = (): Row[] => {
+  const totals = new Map<string, number>();
+  for (const item of invoices) {
+    for (const [maker, amount] of Object.entries(item.makers)) totals.set(maker, (totals.get(maker) ?? 0) + (amount ?? 0));
+  }
+  const nameOf = (maker: string) => (maker === OTHER_MAKER || totals.get(maker)! >= 2e7 ? maker : SMALL_MAKERS);
+  const map = new Map<string, number[]>();
+  for (const item of invoices) {
+    for (const [maker, amount] of Object.entries(item.makers)) {
+      const cells = map.get(nameOf(maker)) ?? years.map(() => 0);
+      cells[years.indexOf(yearOf(item.date))] += amount ?? 0;
+      map.set(nameOf(maker), cells);
+    }
+  }
+  const rank = (name: string) => (name === OTHER_MAKER ? 2 : name === SMALL_MAKERS ? 1 : 0);
+  const sum = (cells: number[]) => cells.reduce((a, b) => a + b, 0);
+  return Array.from(map)
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || sum(b[1]) - sum(a[1]))
+    .map(([name, cells]) => ({ name, cells: cells.map((amount) => ({ amount })) }));
+};
+
+// 입찰사이트 이름은 CORE 화면 표기를 따른다.
+const SITE_NAMES: Record<string, string> = {
+  ebiz4u: '이비즈포유',
+  g2b: '나라장터',
+  g2b_nara: '나라장터(입찰공고)',
+  etri: 'ETRI(견적)',
+  etri_bid: 'ETRI(입찰공고)',
+  starbill: '스타빌',
+  koreauniversity: '고려대학교',
+  sookmyung: '숙명여대',
+  manual: '직접 등록',
+};
+const siteRows = (): Row[] => {
+  const maps = years.map((year) =>
+    group(
+      contracts.filter((item) => item.date.startsWith(year)),
+      (item) => SITE_NAMES[(item as { site?: string }).site ?? ''] ?? '직접 등록',
+    ),
+  );
+  const names = Array.from(new Set(maps.flatMap((map) => Array.from(map.keys()))));
+  const sum = (name: string) => maps.reduce((a, map) => a + total(map, name).amount, 0);
+  return names.sort((a, b) => sum(b) - sum(a)).map((name) => ({ name, cells: maps.map((map) => total(map, name)) }));
+};
+
 function Columns({ title, data }: { title: string; data: Bar[] }) {
   const max = Math.max(...data.flatMap((d) => d.values), 1);
   return (
@@ -240,6 +351,19 @@ export default function PerformanceSummary() {
           계약은 계약일자 기준, 실적은 국세청 매출자료 기준(부가세 포함)입니다. 기타는 면세 계산서와 온라인 매출(신용카드·판매대행, 현금영수증 제외)입니다.
         </p>
       </div>
+
+      <Matrix
+        title="제조사별 납품 실적"
+        head="제조사"
+        rows={makerRows()}
+        note="세금계산서 기준(부가세 포함)입니다. 여러 제조사가 섞인 납품은 품목 금액 비율로 나누었고, 기타 매출은 제외했습니다. 기타·미분류는 공사·용역·데이터·가구와 제조사를 확인할 수 없는 품목입니다."
+      />
+      <Matrix
+        title="입찰사이트별 계약"
+        head="입찰사이트"
+        rows={siteRows()}
+        note="계약일자 기준 계약금액(부가세 포함)과 건수입니다."
+      />
 
       <div className="grid md:grid-cols-2 gap-4">
         <Columns title="연도별 금액 (억원)" data={bars(years, byYear, (y) => `${y}년`, 'amount')} />

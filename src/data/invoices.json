@@ -4,2008 +4,2952 @@
     "title": "2026년 약학대학 실험실습 기자재 구입(노트북)",
     "product": "노트북",
     "org": "덕성여자대학교",
-    "amount": 3946800
+    "amount": 3946800,
+    "makers": {
+      "LG": 3946800
+    }
   },
   {
     "date": "2026-12",
     "title": "장비 시뮬레이션 구현을 위한 워크스테이션",
     "product": "조립PC(AMD Ryzen 9, RTX 5090, HDD)",
     "org": "한국생산기술연구원",
-    "amount": 18173540
+    "amount": 18173540,
+    "makers": {
+      "조립PC": 18173540
+    }
   },
   {
     "date": "2026-12",
     "title": "핸드 설계 및 제어 알고리즘 개발용 노트북",
     "product": "LG 그램 프로16(Ultra 7, RTX 5050)",
     "org": "한국생산기술연구원",
-    "amount": 4422000
+    "amount": 4422000,
+    "makers": {
+      "LG": 4422000
+    }
   },
   {
     "date": "2026-12",
     "title": "MLOps 중앙서버용 워크스테이션",
     "product": "조립PC(i5, RTX 5060)",
     "org": "한국생산기술연구원",
-    "amount": 2270290
+    "amount": 2270290,
+    "makers": {
+      "조립PC": 2270290
+    }
   },
   {
     "date": "2026-12",
     "title": "랩탑 컴퓨터 구매(2026-VC38-266)",
     "product": "노트북 DELL XPS 13 2024",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3273600
+    "amount": 3273600,
+    "makers": {
+      "DELL": 3273600
+    }
   },
   {
     "date": "2026-12",
     "title": "현장실증지원용 노트북",
     "product": "삼성 갤럭시북5 프로 16인치 Ultra 9 외 11rjs",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 19649300
+    "amount": 19649300,
+    "makers": {
+      "삼성": 16524200,
+      "기타·미분류": 2447500,
+      "DELL": 677600
+    }
   },
   {
     "date": "2026-12",
     "title": "2026년도 노트북 공동구매 12월(1차)",
     "product": "LG 그램 Pro16, 16Z90U-KU7EK",
     "org": "한국철도기술연구원",
-    "amount": 3967700
+    "amount": 3967700,
+    "makers": {
+      "LG": 3967700
+    }
   },
   {
     "date": "2026-12",
     "title": "대형선 복원성 모형시험 데이터 해석용 노트북",
     "product": "노트북(ASUS TUF Gaming A18 RTX 5070)",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3821400
+    "amount": 3821400,
+    "makers": {
+      "ASUS": 3821400
+    }
   },
   {
     "date": "2026-12",
     "title": "태블릿(회의기록용 전자장치) 구매",
     "product": "태블릿(reMarkable Paper Pro Move)",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 999900
+    "amount": 999900,
+    "makers": {
+      "기타·미분류": 999900
+    }
   },
   {
     "date": "2026-12",
     "title": "수치해석 결과 분석용 노트북 세트",
     "product": "노트북 (LG 그램프로 Ultra 7 RTX 5050 )",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 4145900
+    "amount": 4145900,
+    "makers": {
+      "LG": 3958900,
+      "기타·미분류": 187000
+    }
   },
   {
     "date": "2026-12",
     "title": "PC 구매(2026-VC34-32)",
     "product": "조립PC(Ultra 5)",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 6107860
+    "amount": 6107860,
+    "makers": {
+      "GIGABYTE": 4893460,
+      "삼성": 1214400
+    }
   },
   {
     "date": "2026-12",
     "title": "파력시험장 출력계측 데이터 송수신용 PC 구매",
     "product": "조립PC(Ultra 5, RTX 5050, HDD2TB )",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 5734960
+    "amount": 5734960,
+    "makers": {
+      "기타·미분류": 2170960,
+      "삼성": 1836120,
+      "GIGABYTE": 1321540,
+      "ASUS": 406340
+    }
   },
   {
     "date": "2026-12",
     "title": "워크스테이션",
     "product": "실험용 워크스테이션(라이젠7, RTX 5080 2개))",
     "org": "성균관대학교산학협력단",
-    "amount": 9643810
+    "amount": 9643810,
+    "makers": {
+      "조립PC": 9643810
+    }
   },
   {
     "date": "2026-12",
     "title": "탄소배출 자료관리용 컴퓨터",
     "product": "조립PC(Ultra 7, RTX 5070)",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3950100
+    "amount": 3950100,
+    "makers": {
+      "ASUS": 1728100,
+      "기타·미분류": 1452000,
+      "삼성": 770000
+    }
   },
   {
     "date": "2026-12",
     "title": "자율작업 AI 연산용 제어기",
     "product": "NVIDIA Jetson AGX Orin Developer Ki",
     "org": "한국생산기술연구원",
-    "amount": 12225400
+    "amount": 12225400,
+    "makers": {
+      "엔비디아": 12225400
+    }
   },
   {
     "date": "2026-12",
     "title": "***/iPad Air13",
     "product": "애플 iPad Air 13 M4 Wi-Fi+Cellular",
     "org": "성균관대학교산학협력단",
-    "amount": 3243900
+    "amount": 3243900,
+    "makers": {
+      "애플": 3243900
+    }
   },
   {
     "date": "2026-12",
     "title": "2026년도 노트북 공동구매 11월(2차)",
     "product": "ASUS TUF Gaming A16 FA608PPQT111",
     "org": "한국철도기술연구원",
-    "amount": 3561800
+    "amount": 3561800,
+    "makers": {
+      "ASUS": 3561800
+    }
   },
   {
     "date": "2026-12",
     "title": "2026년도 노트북 공동구매 11월(3차)",
     "product": "LG 그램 Pro AI 16인치, 16Z90TRED7WK",
     "org": "한국철도기술연구원",
-    "amount": 4235000
+    "amount": 4235000,
+    "makers": {
+      "LG": 4235000
+    }
   },
   {
     "date": "2026-12",
     "title": "연구기자재(맥북 프로) 구매(융합보안대응/***)",
     "product": "맥북프로14 M5 MAX",
     "org": "숭실대학교",
-    "amount": 8581100
+    "amount": 8581100,
+    "makers": {
+      "애플": 8581100
+    }
   },
   {
     "date": "2026-12",
     "title": "Mac Studio(M5 Ultra)",
     "product": "Mac Studio CTO M5 Ultra 30CPU 64GPU",
     "org": "성균관대학교산학협력단",
-    "amount": 9441300
+    "amount": 9441300,
+    "makers": {
+      "애플": 9441300
+    }
   },
   {
     "date": "2026-12",
     "title": "일반대학원 반도체공학과 기자재(임베디드기기) 구입",
     "product": "NVIDIA Jetson Orin Nano Super Developer Ki",
     "org": "가천대학교",
-    "amount": 748000
+    "amount": 748000,
+    "makers": {
+      "엔비디아": 748000
+    }
   },
   {
     "date": "2026-12",
     "title": "***교수 PC본체(MAC)(1)",
     "product": "Mac Studio CTO M5 Ultra 30코어 CPU 64코어 GPU",
     "org": "이화여자대학교 산학협력단",
-    "amount": 9441300
+    "amount": 9441300,
+    "makers": {
+      "애플": 9441300
+    }
   },
   {
     "date": "2026-12",
     "title": "한국생산기술연구원 고사양 PC 구매",
     "product": "RAM 삼성전자 DDR5-5600",
     "org": "한국생산기술연구원",
-    "amount": 2959440
+    "amount": 2959440,
+    "makers": {
+      "삼성": 2959440
+    }
   },
   {
     "date": "2026-12",
     "title": "2026년 우수지원자지원과제 기자재(맥스튜디오) 구입",
     "product": "Mac Studio M5 Max CPU18코어 GPU40코어",
     "org": "가천대학교",
-    "amount": 6790300
+    "amount": 6790300,
+    "makers": {
+      "애플": 6790300
+    }
   },
   {
     "date": "2026-12",
     "title": "전문가용 조립 데스크톱 컴퓨터",
     "product": "전문가용 조립 데스크톱 컴퓨터 Ryzen7, RTX5080",
     "org": "동국대학교",
-    "amount": 5800410
+    "amount": 5800410,
+    "makers": {
+      "조립PC": 5800410
+    }
   },
   {
     "date": "2026-12",
     "title": "Apple MacBook Pro 16 외 1건",
     "product": "Apple MacBook Pro 16 18코어 CPU, 20코어 GP",
     "org": "한국전자통신연구원",
-    "amount": 8934200
+    "amount": 8934200,
+    "makers": {
+      "애플": 8934200
+    }
   },
   {
     "date": "2026-12",
     "title": "사무용 기기(모니터) 견적서 요청",
     "product": "삼성전자 오디세이 G3",
     "org": "한국방사선진흥협회",
-    "amount": 594000
+    "amount": 594000,
+    "makers": {
+      "삼성": 594000
+    }
   },
   {
     "date": "2026-12",
     "title": "로봇 기반 품질검사 및 통합 관제용 고성능 연산 워크스테이션",
     "product": "조립pc Ultra9 RTX5090",
     "org": "한국생산기술연구원",
-    "amount": 16585470
+    "amount": 16585470,
+    "makers": {
+      "조립PC": 16585470
+    }
   },
   {
     "date": "2026-12",
     "title": "사무용 PC 구매",
     "product": "사무용 조립PC Ultra 5",
     "org": "한국생산기술연구원",
-    "amount": 2967360
+    "amount": 2967360,
+    "makers": {
+      "조립PC": 2967360
+    }
   },
   {
     "date": "2026-12",
     "title": "약학대학 기자재(조립형데스크탑) 구입",
     "product": "조립pc 11대(Ultra 7, RTX5070)",
     "org": "가천대학교",
-    "amount": 38998300
+    "amount": 38998300,
+    "makers": {
+      "조립PC": 38998300
+    }
   },
   {
     "date": "2026-12",
     "title": "Nvidia DGX Spark 외 3건",
     "product": "Nvidia DGX Spark, DGX Spark (GB10)",
     "org": "한국전자통신연구원",
-    "amount": 28794270
+    "amount": 28794270,
+    "makers": {
+      "엔비디아": 26946050,
+      "기타·미분류": 1848220
+    }
   },
   {
     "date": "2026-12",
     "title": "Mac mini",
     "product": "Mac mini CTO M6 12CPU 12GPU",
     "org": "한국전자통신연구원",
-    "amount": 2968900
+    "amount": 2968900,
+    "makers": {
+      "애플": 2968900
+    }
   },
   {
     "date": "2026-12",
     "title": "노트북",
     "product": "LG 2026 그램 프로16 Intel Core Ultra 7",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3785100
+    "amount": 3785100,
+    "makers": {
+      "LG": 3408900,
+      "삼성": 376200
+    }
   },
   {
     "date": "2026-12",
     "title": "Jetson Orin NX SUPER Developer Kit(16GB)+모니터",
     "product": "etson Orin NX SUPER Developer Kit+모니터",
     "org": "한국생산기술연구원",
-    "amount": 2980000
+    "amount": 2980000,
+    "makers": {
+      "엔비디아": 2980000
+    }
   },
   {
     "date": "2026-12",
     "title": "친환경선박용 전기추진시스템 시험평가 및 무탄소연료 선박적용성 실증 연구 지원용 고성능 전산해석 시스템",
     "product": "조립pc(Ultra 7, RTX 5070 Ti )+모니터 57인치",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 9805510
+    "amount": 9805510,
+    "makers": {
+      "기타·미분류": 4746500,
+      "삼성": 2552440,
+      "GIGABYTE": 2506570
+    }
   },
   {
     "date": "2026-12",
     "title": "NVIDIA DGX Spark 외 2건",
     "product": "NVIDIA DGX Spark, GraceBlackwell",
     "org": "한국전자통신연구원",
-    "amount": 17085200
+    "amount": 17085200,
+    "makers": {
+      "엔비디아": 12297829,
+      "기타·미분류": 2424431,
+      "시놀로지": 2362940
+    }
   },
   {
     "date": "2026-12",
     "title": "엔비디아 DGX Spark Grace Blackwell 128GB 4TB",
     "product": "엔비디아 DGX Spark Grace Blackwell",
     "org": "성균관대학교산학협력단",
-    "amount": 11700000
+    "amount": 11700000,
+    "makers": {
+      "엔비디아": 11700000
+    }
   },
   {
     "date": "2026-12",
     "title": "이화미디어센터/맥스튜디오 본체(2) 및 디스플레이(1)",
     "product": "Mac Studio CTO M5 Max 18코어 CPU 32코어 GPU",
     "org": "이화여자대학교",
-    "amount": 11100100
+    "amount": 11100100,
+    "makers": {
+      "애플": 11100100
+    }
   },
   {
     "date": "2026-12",
     "title": "***교수 PC본체(MAC)(1)",
     "product": "Mac Studio M5Max 18코어 CPU 40코어 GPU",
     "org": "이화여자대학교 산학협력단",
-    "amount": 9191600
+    "amount": 9191600,
+    "makers": {
+      "애플": 9191600
+    }
   },
   {
     "date": "2026-12",
     "title": "***교수 노트북PC(MAC)(1)",
     "product": "MacBook Pro 14 M5 10코어 CPU 10코어 GPU",
     "org": "이화여자대학교 산학협력단",
-    "amount": 4411000
+    "amount": 4411000,
+    "makers": {
+      "애플": 4411000
+    }
   },
   {
     "date": "2026-12",
     "title": "스마트시티학과 기자재(모니터 외 1종) 구입",
     "product": "조립컴퓨터 라이젠9 그래니트 9900X, RTX 5070",
     "org": "가천대학교",
-    "amount": 35200000
+    "amount": 35200000,
+    "makers": {
+      "조립PC": 35200000
+    }
   },
   {
     "date": "2026-11",
     "title": "한국생산기술연구원 고사양 PC 구매",
     "product": "FPGA용 고사양PC(그래픽카드, SSD제외)",
     "org": "한국생산기술연구원",
-    "amount": 2736820
+    "amount": 2736820,
+    "makers": {
+      "삼성": 1284791,
+      "MSI": 732830,
+      "기타·미분류": 719199
+    }
   },
   {
     "date": "2026-11",
     "title": "대형모니터 외",
     "product": "LG 85인치 NANO TV 모니터 AI85NU850BENA",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 2654300
+    "amount": 2654300,
+    "makers": {
+      "LG": 2324300,
+      "기타·미분류": 330000
+    }
   },
   {
     "date": "2026-11",
     "title": "개발용워크스테이션",
     "product": "레노바 워크스테이션 ThinkStation P8R",
     "org": "한국전자통신연구원",
-    "amount": 16265700
+    "amount": 16265700,
+    "makers": {
+      "레노버": 16265700
+    }
   },
   {
     "date": "2026-11",
     "title": "GPU 연산 모듈 및 스테레오 카메라",
     "product": "NVIDIA Jetson AGX ThorDeveloper Kit",
     "org": "한국생산기술연구원",
-    "amount": 14949000
+    "amount": 14949000,
+    "makers": {
+      "엔비디아": 14949000
+    }
   },
   {
     "date": "2026-11",
     "title": "친환경선박 대기확산연구용 PC",
     "product": "조립PC(Ultra 9 RTX 5070)",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 7465700
+    "amount": 7465700,
+    "makers": {
+      "조립PC": 7465700
+    }
   },
   {
     "date": "2026-11",
     "title": "AI-RAN 단말 모뎀 물리채널 개발 소형 플랫폼(미니 PC, 2TB)",
     "product": "Dell ProMax with GB10 (FCM1253) CTO",
     "org": "한국전자통신연구원",
-    "amount": 44836000
+    "amount": 44836000,
+    "makers": {
+      "DELL": 44836000
+    }
   },
   {
     "date": "2026-11",
     "title": "태블릿 구매(2026-VC32-100)",
     "product": "태블릿컴퓨터",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3185600
+    "amount": 3185600,
+    "makers": {
+      "애플": 3185600
+    }
   },
   {
     "date": "2026-11",
     "title": "데이터 분석용 노트북 구입",
     "product": "MacBook Pro 16 M5 Max 18CPU 40GPU",
     "org": "가천대학교 산학협력단",
-    "amount": 12749000
+    "amount": 12749000,
+    "makers": {
+      "애플": 12749000
+    }
   },
   {
     "date": "2026-11",
     "title": "데스크탑컴퓨터 구매",
     "product": "Mac mini CTO M5 Pro 18CPU, 20GPU",
     "org": "인하대학교 산학협력단",
-    "amount": 11142800
+    "amount": 11142800,
+    "makers": {
+      "애플": 8780000,
+      "기타·미분류": 2362800
+    }
   },
   {
     "date": "2026-11",
     "title": "NVIDIA DGX Spark Grace Blackwell 외 1건",
     "product": "앤비디아 DGX Spark",
     "org": "한국전자통신연구원",
-    "amount": 43571000
+    "amount": 43571000,
+    "makers": {
+      "엔비디아": 43571000
+    }
   },
   {
     "date": "2026-11",
     "title": "노트북 PC",
     "product": "MacBook Pro 14 M5 Max 18CPU, 40GPU",
     "org": "한국전자통신연구원",
-    "amount": 11160600
+    "amount": 11160600,
+    "makers": {
+      "애플": 11160600
+    }
   },
   {
     "date": "2026-11",
     "title": "노트북 구입",
     "product": "MacBook Pro 14 CTO M5 Max 18CPU 40GPU",
     "org": "가천대학교 산학협력단",
-    "amount": 15030400
+    "amount": 15030400,
+    "makers": {
+      "애플": 15030400
+    }
   },
   {
     "date": "2026-11",
     "title": "K-SCAP 기능 개발 및 시험용 노트북 외 1건",
     "product": "멕북Pro 14 M5 Pro 18CPU 20GPU, Z1MH+애플케어",
     "org": "한국전자통신연구원",
-    "amount": 13895200
+    "amount": 13895200,
+    "makers": {
+      "애플": 13895200
+    }
   },
   {
     "date": "2026-11",
     "title": "Apple 2026 Mac Mini M6 12 core",
     "product": "Apple M6 12코어 CPU/12코어GPU",
     "org": "성균관대학교산학협력단",
-    "amount": 7695204
+    "amount": 7695204,
+    "makers": {
+      "애플": 7695204
+    }
   },
   {
     "date": "2026-11",
     "title": "맥북에어 *** 교수 핵심연구",
     "product": "USB-C 어댑터",
     "org": "숭실대학교산학협력단",
-    "amount": 4271300
+    "amount": 4271300,
+    "makers": {
+      "애플": 4271300
+    }
   },
   {
     "date": "2026-11",
     "title": "노트북컴퓨터",
     "product": "갤럭시북4 NT750XGR-A51A 그레이",
     "org": "한국생산기술연구원",
-    "amount": 10187100
+    "amount": 10187100,
+    "makers": {
+      "삼성": 10187100
+    }
   },
   {
     "date": "2026-10",
     "title": "계산용 컴퓨터 구입",
     "product": "조립PC i7 RTX 5070Ti",
     "org": "가천대학교 산학협력단",
-    "amount": 17346120
+    "amount": 17346120,
+    "makers": {
+      "삼성": 7337880,
+      "MSI": 6337320,
+      "기타·미분류": 2808630,
+      "GIGABYTE": 562320,
+      "마이크로소프트": 299970
+    }
   },
   {
     "date": "2026-10",
     "title": "NVIDIA DGX Spark 외 3건",
     "product": "NVIDIA DGX Spark",
     "org": "한국전자통신연구원",
-    "amount": 19907360
+    "amount": 19907360,
+    "makers": {
+      "엔비디아": 18509480,
+      "기타·미분류": 1397880
+    }
   },
   {
     "date": "2026-10",
     "title": "조립PC 라이젠7 RTX 5070 Ti",
     "product": "조립PC 라이젠7 RTX 5070 Ti",
     "org": "고려대학교산학협력단",
-    "amount": 9552400
+    "amount": 9552400,
+    "makers": {
+      "조립PC": 9552400
+    }
   },
   {
     "date": "2026-10",
     "title": "G-LAMP 포닥 *** MAC MINI M5 PRO",
     "product": "MAC MINI-M5 PRO",
     "org": "숭실대학교산학협력단",
-    "amount": 3653100
+    "amount": 3653100,
+    "makers": {
+      "애플": 3653100
+    }
   },
   {
     "date": "2026-10",
     "title": "사무용 PC 및 소프트웨어 구매 견적서 요청",
     "product": "조립PC Ryzen 7 RTX 5070",
     "org": "한국방사선진흥협회",
-    "amount": 3907530
+    "amount": 3907530,
+    "makers": {
+      "조립PC": 3907530
+    }
   },
   {
     "date": "2026-10",
     "title": "맥북프로 노트북 구매",
     "product": "MacBook Pro 14 CTO M5 Pro 15코어 CPU 16코어 GPU 24GB 메모리 4TB SSD…",
     "org": "경희대학교 국제캠퍼스",
-    "amount": 6539500
+    "amount": 6539500,
+    "makers": {
+      "애플": 6539500
+    }
   },
   {
     "date": "2026-10",
     "title": "사무 및 연구용 노트북(Macbook Air 13)",
     "product": "MacBook Air 13 M5 10코어CPU, 10코어 GPU",
     "org": "한국전자통신연구원",
-    "amount": 4449500
+    "amount": 4449500,
+    "makers": {
+      "애플": 4449500
+    }
   },
   {
     "date": "2026-10",
     "title": "2026년도 노트북 공동구매 9월",
     "product": "LG그램 Pro AI, 16Z90TR 울트라7, RTX 5050",
     "org": "한국철도기술연구원",
-    "amount": 3700400
+    "amount": 3700400,
+    "makers": {
+      "GIGABYTE": 1680479,
+      "LG": 1135019,
+      "삼성": 458380,
+      "HP": 426522
+    }
   },
   {
     "date": "2026-10",
     "title": "2026년도 노트북 공동구매 9월",
     "product": "LG 그램 Pro AI 16Z90TR 울트라7 RTX5050",
     "org": "한국철도기술연구원",
-    "amount": 3700400
+    "amount": 3700400,
+    "makers": {
+      "LG": 3700400
+    }
   },
   {
     "date": "2026-10",
     "title": "(블록체인특성화사업단) 맥미니 2대",
     "product": "맥미니(애플) 18코어 CPU 20GPU 10GbE",
     "org": "서울여자대학교",
-    "amount": 7992600
+    "amount": 7992600,
+    "makers": {
+      "애플": 7992600
+    }
   },
   {
     "date": "2026-10",
     "title": "(기계시스템공학과) 2026학년도 2학기 비품 구매(랩탑 등 총 3종) 구입",
     "product": "맥북 프로 14인치 M5 15CPU, 16GPU",
     "org": "홍익대학교",
-    "amount": 4961000
+    "amount": 4961000,
+    "makers": {
+      "애플": 3859000,
+      "HP": 594000,
+      "LG": 508000
+    }
   },
   {
     "date": "2026-10",
     "title": "NVIDIA DGX Spark",
     "product": "NVIDIA DGX Spark",
     "org": "고려대학교산학협력단",
-    "amount": 8833000
+    "amount": 8833000,
+    "makers": {
+      "엔비디아": 8833000
+    }
   },
   {
     "date": "2026-10",
     "title": "NVIDIA DGX Spark",
     "product": "NVIDIA DGX Spark",
     "org": "고려대학교산학협력단",
-    "amount": 17996000
+    "amount": 17996000,
+    "makers": {
+      "엔비디아": 17666000,
+      "MSI": 330000
+    }
   },
   {
     "date": "2026-10",
     "title": "데이터사이언스학과_머신러닝 빅데이터 컴퓨터 1대",
     "product": "조립PC AMD 라이젠9, RTX 5080",
     "org": "덕성여자대학교",
-    "amount": 6567110
+    "amount": 6567110,
+    "makers": {
+      "조립PC": 6567110
+    }
   },
   {
     "date": "2026-10",
     "title": "Apple Studio Display XDR",
     "product": "Apple Studio Display XDR",
     "org": "한국전자통신연구원",
-    "amount": 5957600
+    "amount": 5957600,
+    "makers": {
+      "애플": 5957600
+    }
   },
   {
     "date": "2026-10",
     "title": "뱀부랩 X2D Combo (X2D + AMS 2)",
     "product": "뱀부랩 X2D Combo",
     "org": "한국전자통신연구원",
-    "amount": 2074600
+    "amount": 2074600,
+    "makers": {
+      "Bambu Lab": 2074600
+    }
   },
   {
     "date": "2026-10",
     "title": "레노버 Thinkpad X1 Carbon Gen13 노트북",
     "product": "레노버 Thinkpad X1 Carbon Gen13 노트북'",
     "org": "한국원자력통제기술원",
-    "amount": 2418900
+    "amount": 2418900,
+    "makers": {
+      "레노버": 2418900
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "칼만필터 개발 노트북 LG 16ZD90U-GX79K",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3898400
+    "amount": 3898400,
+    "makers": {
+      "LG": 3898400
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "DP 랩뷰 개발 노트북 LG 16ZD90U-GX79K",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3988600
+    "amount": 3988600,
+    "makers": {
+      "LG": 3988600
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "해석용 전산기기 노트북 LG 16Z90U-GU7BK",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 3426170
+    "amount": 3426170,
+    "makers": {
+      "LG": 3426170
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "노트북 ASUS ROG Zephyrus G14 GU405AP-SY017W",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 5327300
+    "amount": 5327300,
+    "makers": {
+      "ASUS": 5327300
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "노트북 MacBook Pro 14 스페이스 블랙 Nano-texture",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 4917330
+    "amount": 4917330,
+    "makers": {
+      "애플": 4917330
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "노트북 LG 14ZD95U-GX79K",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 2449700
+    "amount": 2449700,
+    "makers": {
+      "LG": 2449700
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "태블릿PC Apple iPad Mini Cellular 블루",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 1698400
+    "amount": 1698400,
+    "makers": {
+      "애플": 1698400
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "MicroSoft Surface Pro Series 13 Ultra7 5G",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 8122400
+    "amount": 8122400,
+    "makers": {
+      "마이크로소프트": 8122400
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "회의 기록용 전자 장치(태블릿) ipad air 11",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 1986600
+    "amount": 1986600,
+    "makers": {
+      "애플": 1986600
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "회의 기록용 전자 장치(태블릿) ipad air 11",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 2323200
+    "amount": 2323200,
+    "makers": {
+      "애플": 2323200
+    }
   },
   {
     "date": "2026-10",
     "title": "전산기기 공동구매(6, 7월-노트북, 태블릿)",
     "product": "회의 기록용 전자 장치(태블릿) 갤럭시 탭 S11 울트라",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 2044900
+    "amount": 2044900,
+    "makers": {
+      "삼성": 2044900
+    }
   },
   {
     "date": "2026-10",
     "title": "비전 센싱을 통한 용접선 추적 제어 및 AI를 통한 용접 품질 예측용 PC",
     "product": "조립PC(라이젠 9, RTX 5080, HDD 8TB)",
     "org": "한국생산기술연구원",
-    "amount": 10518200
+    "amount": 10518200,
+    "makers": {
+      "조립PC": 10518200
+    }
   },
   {
     "date": "2026-10",
     "title": "선문대학교 컴퓨터공학부 교육용 기자재 구매",
     "product": "Apple MacBook Air 15형(실버) 15SET",
     "org": "선문대학교",
-    "amount": 41761000
+    "amount": 41761000,
+    "makers": {
+      "애플": 41761000
+    }
   },
   {
     "date": "2026-10",
     "title": "LG 그램 Pro 360 AI 2026 (16T95TP-KA5WK)",
     "product": "LG그램 Pro 360 (16T95TP-KA5WK)",
     "org": "한국전자통신연구원",
-    "amount": 2537700
+    "amount": 2537700,
+    "makers": {
+      "LG": 2537700
+    }
   },
   {
     "date": "2026-10",
     "title": "맥북 Air 13",
     "product": "MacBook Air 13 CTO M5 10CPU 10GPU",
     "org": "성균관대학교",
-    "amount": 3386900
+    "amount": 3386900,
+    "makers": {
+      "애플": 3386900
+    }
   },
   {
     "date": "2026-10",
     "title": "2026년 우수연구자지원과제 기자재(태블릿 PC) 구입",
     "product": "APPLE, iPad Pro 13 1TB, M5, 펜슬 및 케이스 등 포함)",
     "org": "가천대학교",
-    "amount": 5045700
+    "amount": 5045700,
+    "makers": {
+      "애플": 5045700
+    }
   },
   {
     "date": "2026-10",
     "title": "M5 Pro 칩 탑재스페이스 블랙 MacBook Pro 14모델",
     "product": "MacBook Pro 14 CTO M5 Pro 18CPU 20GPU",
     "org": "한국전자통신연구원",
-    "amount": 4413200
+    "amount": 4413200,
+    "makers": {
+      "애플": 4413200
+    }
   },
   {
     "date": "2026-10",
     "title": "AI 연산용 제어기",
     "product": "NVIDIA Jetson AGX Orin Developer Kit",
     "org": "한국생산기술연구원",
-    "amount": 6039000
+    "amount": 6039000,
+    "makers": {
+      "엔비디아": 6039000
+    }
   },
   {
     "date": "2026-10",
     "title": "유동해석용 워크스테이션",
     "product": "유동해석용 워크스테이션 (조립PC)",
     "org": "한국생산기술연구원",
-    "amount": 6391000
+    "amount": 6391000,
+    "makers": {
+      "조립PC": 6391000
+    }
   },
   {
     "date": "2026-09",
     "title": "고성능 노트북 컴퓨터 구입",
     "product": "노트북(MSI 타이탄 18 HX 드래곤 에디션 )",
     "org": "가천대학교 산학협력단",
-    "amount": 11528000
+    "amount": 11528000,
+    "makers": {
+      "MSI": 11528000
+    }
   },
   {
     "date": "2026-09",
     "title": "AI운영 관제용 PC",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 6017000
+    "amount": 6017000,
+    "makers": {
+      "기타·미분류": 6017000
+    }
   },
   {
     "date": "2026-09",
     "title": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
     "product": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
     "org": "숭실대학교산학협력단",
-    "amount": 9098210
+    "amount": 9098210,
+    "makers": {
+      "애플": 9098210
+    }
   },
   {
     "date": "2026-09",
     "title": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
     "product": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
     "org": "숭실대학교산학협력단",
-    "amount": 4732200
+    "amount": 4732200,
+    "makers": {
+      "애플": 4732200
+    }
   },
   {
     "date": "2026-09",
     "title": "산학협력과 노트북 구매",
     "product": "노트북",
     "org": "세종대학교",
-    "amount": 6917900
+    "amount": 6917900,
+    "makers": {
+      "애플": 6917900
+    }
   },
   {
     "date": "2026-09",
     "title": "태블릿컴퓨터 구매_경찰청",
     "product": "",
     "org": "경찰청",
-    "amount": 1303500
+    "amount": 1303500,
+    "makers": {
+      "삼성": 1303500
+    }
   },
   {
     "date": "2026-09",
     "title": "맥북 에어",
     "product": "MacBook Air 13 CTO",
     "org": "성균관대학교산학협력단",
-    "amount": 2180200
+    "amount": 2180200,
+    "makers": {
+      "애플": 2180200
+    }
   },
   {
     "date": "2026-09",
     "title": "***/iMac Desktop PC 1ea",
     "product": "iMac 24 CTO M4 10코어 CPU 10코어 GPU 32GB 메모리 1TB SSD 기가비트이더넷, Z…",
     "org": "성균관대학교",
-    "amount": 4397800
+    "amount": 4397800,
+    "makers": {
+      "애플": 4397800
+    }
   },
   {
     "date": "2026-09",
     "title": "스마트엣지 개발용 노트북",
     "product": "삼성 갤럭시북 5 Pro 360 Ultra 7 32GB 2TB Win 11 Home / NT960QHA",
     "org": "한국전자통신연구원",
-    "amount": 3880800
+    "amount": 3880800,
+    "makers": {
+      "삼성": 3880800
+    }
   },
   {
     "date": "2026-09",
     "title": "연구용 태블릿 외 1건",
     "product": "iPad Pro 13 M5 Wi-Fi + Cellular 2TB Nano-texture 글래스 스페이스블랙,… 외 5건",
     "org": "한국전자통신연구원",
-    "amount": 10093600
+    "amount": 10093600,
+    "makers": {
+      "애플": 10093600
+    }
   },
   {
     "date": "2026-09",
     "title": "선내 독립형 에지 AI 서버 제작",
     "product": "GPU MSI 지포스 RTX 5090 Ventus 3X OC 32GB 외 10건",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": 12754940
+    "amount": 12754940,
+    "makers": {
+      "조립PC": 12754940
+    }
   },
   {
     "date": "2026-09",
     "title": "맥북 프로",
     "product": "MacBook Pro 14 CTO M5 Pro 15코어 CPU 16코어 GPU 48GB 메모리 1TB SSD…",
     "org": "성균관대학교산학협력단",
-    "amount": 4813600
+    "amount": 4813600,
+    "makers": {
+      "애플": 4813600
+    }
   },
   {
     "date": "2026-08",
     "title": "아이맥",
     "product": "아이맥 (데스크톱)",
     "org": "성균관대학교산학협력단",
-    "amount": 2984300
+    "amount": 2984300,
+    "makers": {
+      "애플": 2984300
+    }
   },
   {
     "date": "2026-08",
     "title": "수내 일체형 GPU 구입",
     "product": "GIGABYTE AORUS GeForce RTX 5090 XTREME WATERFORCE, 추천 모델번호 G…",
     "org": "가천대학교 산학협력단",
-    "amount": 16896000
+    "amount": 16896000,
+    "makers": {
+      "GIGABYTE": 16896000
+    }
   },
   {
     "date": "2026-08",
     "title": "환경인식용 컴퓨터",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 17424000
+    "amount": 17424000,
+    "makers": {
+      "엔비디아": 17424000
+    }
   },
   {
     "date": "2026-08",
     "title": "사무, 설계 및 데이터 분석용 컴퓨터(노트북)",
     "product": "LG그램북 Ultra7 255H 32GB 1TB RTX5050 Win11, 17Z90TR-ED7WK",
     "org": "한국기초과학지원연구원",
-    "amount": 3234000
+    "amount": 3234000,
+    "makers": {
+      "LG": 3234000
+    }
   },
   {
     "date": "2026-08",
     "title": "2026학년도 1학기 3차 실험실습 전산 기계기구 구매 입찰",
     "product": "",
     "org": "호서대학교",
-    "amount": 29881000
+    "amount": 29881000,
+    "makers": {
+      "조립PC": 19448000,
+      "LG": 8204000,
+      "애플": 949000,
+      "삼성": 675000,
+      "기타·미분류": 605000
+    }
   },
   {
     "date": "2026-08",
     "title": "시각디자인전공 기자재(노트북) 구입",
     "product": "Apple MacBook Air 15인치 M5 32GB 1TB 스타라이트 노트북",
     "org": "가천대학교",
-    "amount": 3399000
+    "amount": 3399000,
+    "makers": {
+      "애플": 3399000
+    }
   },
   {
     "date": "2026-08",
     "title": "사무용 노트북 및 SW 구매",
     "product": "LG그램 프로16 Ultra 5 32GB 512GB,16ZD90TP-GX59K 외 3건",
     "org": "한국방사선진흥협회",
-    "amount": 3113000
+    "amount": 3113000,
+    "makers": {
+      "LG": 2645500,
+      "마이크로소프트": 358600,
+      "한글과컴퓨터": 108900
+    }
   },
   {
     "date": "2026-08",
     "title": "LG전자 2026 그램 14 Ultra5 512GB·16GB WIN11,14ZD90S-GX5VK",
     "product": "LG전자 2026 그램 14 Ultra5 512GB·16GB WIN11,14ZD90S-GX5VK",
     "org": "고려대학교",
-    "amount": 1648900
+    "amount": 1648900,
+    "makers": {
+      "LG": 1648900
+    }
   },
   {
     "date": "2026-08",
     "title": "노트북",
     "product": "삼성 갤럭시북 5 Ultra7 255U 32GB 512GB Win11, NT750XHD",
     "org": "한국기초과학지원연구원",
-    "amount": 2418900
+    "amount": 2418900,
+    "makers": {
+      "삼성": 2418900
+    }
   },
   {
     "date": "2026-08",
     "title": "갤럭시북5 구입",
     "product": "삼성 갤럭시북5 울트라5 S2 16GB 512GB Win11 Pro, NT750XHW-A51A 외 1건",
     "org": "가천대학교 산학협력단",
-    "amount": 3627800
+    "amount": 3627800,
+    "makers": {
+      "삼성": 3370400,
+      "마이크로소프트": 257400
+    }
   },
   {
     "date": "2026-08",
     "title": "시뮬레이터 구축용 연산 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 17804600
+    "amount": 17804600,
+    "makers": {
+      "엔비디아": 17804600
+    }
   },
   {
     "date": "2026-07",
     "title": "KBSI데이터 분석 프로그래밍용 노트북",
     "product": "",
     "org": "한국기초과학지원연구원",
-    "amount": 3683900
+    "amount": 3683900,
+    "makers": {
+      "애플": 1929165,
+      "LG": 1754735
+    }
   },
   {
     "date": "2026-07",
     "title": "사무용PC구매",
     "product": "메모리 삼성 데스크탑 DDR5-5600 64GB(32GBX2) PC5 44800 외 8건",
     "org": "한국기초과학지원연구원",
-    "amount": 4709650
+    "amount": 4709650,
+    "makers": {
+      "조립PC": 4709650
+    }
   },
   {
     "date": "2026-07",
     "title": "보건과학대학 글로벌헬스텍연구소 스탠바이미2 Max 구매건",
     "product": "LG 32인치 이동식모니터 스탠바이미2 Max, 32LX6BEGA",
     "org": "고려대학교",
-    "amount": 1342000
+    "amount": 1342000,
+    "makers": {
+      "LG": 1342000
+    }
   },
   {
     "date": "2026-07",
     "title": "2026년도 노트북 공동구매 6월 2차",
     "product": "ThinkPad P14s Gen 6 Ultra 5 32GB 1TB RTX PRO500 Win Pro 11, …",
     "org": "한국철도기술연구원",
-    "amount": 3443000
+    "amount": 3443000,
+    "makers": {
+      "레노버": 3443000
+    }
   },
   {
     "date": "2026-07",
     "title": "2026년도 노트북 공동구매 6월 2차",
     "product": "갤럭시 북6 프로(40.6cm) Ultra X7 32GB 512G Win11, NT960XJG-KL72G",
     "org": "한국철도기술연구원",
-    "amount": 3536500
+    "amount": 3536500,
+    "makers": {
+      "삼성": 3536500
+    }
   },
   {
     "date": "2026-07",
     "title": "2026년도 노트북 공동구매 6월 2차",
     "product": "갤럭시 북6 프로(40.6cm) Ultra X7 32GB 512G Win11, NT960XJG-KL72G 외 2건",
     "org": "한국철도기술연구원",
-    "amount": 2718100
+    "amount": 2718100,
+    "makers": {
+      "삼성": 991231,
+      "레노버": 965024,
+      "LG": 761845
+    }
   },
   {
     "date": "2026-07",
     "title": "ASUS ROG STRIX G16 64GB SSD 2TB, G615LM-S5168W",
     "product": "ASUS ROG STRIX G16 64GB SSD 2TB, G615LM-S5168W",
     "org": "오송첨단의료산업진흥재단",
-    "amount": 4310900
+    "amount": 4310900,
+    "makers": {
+      "ASUS": 4310900
+    }
   },
   {
     "date": "2026-07",
     "title": "***교수 노트북PC(1)",
     "product": "",
     "org": "이화여자대학교",
-    "amount": 1827100
+    "amount": 1827100,
+    "makers": {
+      "기타·미분류": 1827100
+    }
   },
   {
     "date": "2026-07",
     "title": "행정용(정보인프라팀) 전산기기(노트북) 구입",
     "product": "MacBook Pro 14 M5프로 15CPU, 16GPU, 24GB 1TB, SSD, MGDR4KH/A",
     "org": "가천대학교",
-    "amount": 3223000
+    "amount": 3223000,
+    "makers": {
+      "애플": 3223000
+    }
   },
   {
     "date": "2026-06",
     "title": "납품",
     "product": "",
     "org": "숭실대학교산학협력단",
-    "amount": 3223000
+    "amount": 3223000,
+    "makers": {
+      "기타·미분류": 3223000
+    }
   },
   {
     "date": "2026-06",
     "title": "아이패드프로13 *** 교수 중견",
     "product": "",
     "org": "숭실대학교산학협력단",
-    "amount": 3553000
+    "amount": 3553000,
+    "makers": {
+      "애플": 3553000
+    }
   },
   {
     "date": "2026-06",
     "title": "행정용(정보인프라팀) 전산기기(노트북) 구입",
     "product": "애플 맥북프로16 M5칩셋 18코어 CPU, 20코어 GPU, 24GB 메모리, 1TB SSD, XDR 디스…",
     "org": "가천대학교",
-    "amount": 3961100
+    "amount": 3961100,
+    "makers": {
+      "애플": 3961100
+    }
   },
   {
     "date": "2026-06",
     "title": "아이패드 구매",
     "product": "",
     "org": "성균관대학교",
-    "amount": 1010900
+    "amount": 1010900,
+    "makers": {
+      "애플": 1010900
+    }
   },
   {
     "date": "2026-06",
     "title": "***교수 모니터(MAC)(1)",
     "product": "MAC Studio Display MFF04KH/A",
     "org": "이화여자대학교",
-    "amount": 3419900
+    "amount": 3419900,
+    "makers": {
+      "애플": 3419900
+    }
   },
   {
     "date": "2026-06",
     "title": "실험실용 노트북",
     "product": "Apple Macbook Neo 13 A18 8GB 256GB , 시트러스",
     "org": "성균관대학교산학협력단",
-    "amount": 915200
+    "amount": 915200,
+    "makers": {
+      "애플": 915200
+    }
   },
   {
     "date": "2026-06",
     "title": "맥북 에어",
     "product": "",
     "org": "성균관대학교",
-    "amount": 2207700
+    "amount": 2207700,
+    "makers": {
+      "애플": 2207700
+    }
   },
   {
     "date": "2026-06",
     "title": "엔비디아 젝슨 에이지엑스 토르 개발 키트",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 5885000
+    "amount": 5885000,
+    "makers": {
+      "엔비디아": 5885000
+    }
   },
   {
     "date": "2026-05",
     "title": "정보자원(모니터)",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 2948000
+    "amount": 2948000,
+    "makers": {
+      "삼성": 2948000
+    }
   },
   {
     "date": "2026-05",
     "title": "맥북 에어 구매",
     "product": "Apple MacBook Air 15 M5 24GB 1TB Midnight, MDVN4KH/A",
     "org": "성균관대학교산학협력단",
-    "amount": 2483800
+    "amount": 2483800,
+    "makers": {
+      "애플": 2483800
+    }
   },
   {
     "date": "2026-05",
     "title": "2026년 노트북 공동구매 4월 2차",
     "product": "HP 옴니북 7 Aero, 13-bg1062AU, 13‑bg1043AU",
     "org": "한국철도기술연구원",
-    "amount": 1498200
+    "amount": 1498200,
+    "makers": {
+      "HP": 1498200
+    }
   },
   {
     "date": "2026-05",
     "title": "행정용(정보인프라팀) 전산기기(컴퓨터) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 4373600
+    "amount": 4373600,
+    "makers": {
+      "애플": 4373600
+    }
   },
   {
     "date": "2026-05",
     "title": "노트북 공동구매 3월 2차",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 4283400
+    "amount": 4283400,
+    "makers": {
+      "애플": 4283400
+    }
   },
   {
     "date": "2026-05",
     "title": "태블릿 PC(아이패드 프로 11)",
     "product": "Apple iPad Pro 11 Wi-Fi 512GB Silver MDWN4KH/A 외 2건",
     "org": "***",
-    "amount": 2349600
+    "amount": 2349600,
+    "makers": {
+      "애플": 2349600
+    }
   },
   {
     "date": "2026-04",
     "title": "업무용 데스크톱 컴퓨터",
     "product": "",
     "org": "한국소재융합연구원",
-    "amount": 26400000
+    "amount": 26400000,
+    "makers": {
+      "조립PC": 26400000
+    }
   },
   {
     "date": "2026-04",
     "title": "2025년 우수연구자지원과제 관련 연구용 기자재(노트북) 구입(*** 교수)",
     "product": "",
     "org": "가천대학교",
-    "amount": 2765400
+    "amount": 2765400,
+    "makers": {
+      "애플": 2765400
+    }
   },
   {
     "date": "2026-04",
     "title": "연구용 태블릿 구매",
     "product": "",
     "org": "성균관대학교",
-    "amount": 1026300
+    "amount": 1026300,
+    "makers": {
+      "기타·미분류": 1026300
+    }
   },
   {
     "date": "2026-04",
     "title": "심층 강화학습 병렬 연산 가속 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 18711000
+    "amount": 18711000,
+    "makers": {
+      "MSI": 18711000
+    }
   },
   {
     "date": "2026-04",
     "title": "대사체 데이터 프로세싱을 위한 업무용 데스크탑 구매",
     "product": "",
     "org": "한국기초과학지원연구원",
-    "amount": 7091700
+    "amount": 7091700,
+    "makers": {
+      "조립PC": 6015900,
+      "LG": 1075800
+    }
   },
   {
     "date": "2026-04",
     "title": "LG 그램 Pro AI 2026 16Z90U-KU7WK 외 1건",
     "product": "LG 그램 Pro AI 2026 16Z90U-KU7WK 외 1건",
     "org": "고려대학교산학협력단",
-    "amount": 3517800
+    "amount": 3517800,
+    "makers": {
+      "LG": 3003000,
+      "삼성": 514800
+    }
   },
   {
     "date": "2026-04",
     "title": "Lenovo LEGION Pro 5 16AFR10 83F2000WKR",
     "product": "Lenovo LEGION Pro 5 16AFR10 83F2000WKR",
     "org": "고려대학교산학협력단",
-    "amount": 3974300
+    "amount": 3974300,
+    "makers": {
+      "레노버": 3974300
+    }
   },
   {
     "date": "2026-03",
     "title": "납품",
     "product": "",
     "org": "숙명여자대학교",
-    "amount": 1060000
+    "amount": 1060000,
+    "makers": {
+      "기타·미분류": 1060000
+    }
   },
   {
     "date": "2026-03",
     "title": "디지털 트윈 동적 갱신 및 고속 추론 시스템용 분산 연산 노드",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 14520000
+    "amount": 14520000,
+    "makers": {
+      "ASUS": 14520000
+    }
   },
   {
     "date": "2026-03",
     "title": "2025년 신임교수정착지원과제 관련 기자재(컴퓨터) 구입(*** 교수)",
     "product": "",
     "org": "가천대학교",
-    "amount": 1370600
+    "amount": 1370600,
+    "makers": {
+      "기타·미분류": 1370600
+    }
   },
   {
     "date": "2026-03",
     "title": "고속AI 추론용 개발자 키트 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 5775000
+    "amount": 5775000,
+    "makers": {
+      "엔비디아": 5775000
+    }
   },
   {
     "date": "2026-03",
     "title": "실습수업활동 전자칠판 구매",
     "product": "",
     "org": "성균관대학교",
-    "amount": 1379400
+    "amount": 1379400,
+    "makers": {
+      "기타·미분류": 1379400
+    }
   },
   {
     "date": "2026-03",
     "title": "빔프로젝터",
     "product": "",
     "org": "숙명여자대학교",
-    "amount": 2346300
+    "amount": 2346300,
+    "makers": {
+      "기타·미분류": 2346300
+    }
   },
   {
     "date": "2026-03",
     "title": "행정용(정보인프라팀) 전산기기(노트북) 구입",
     "product": "MacBook Pro 14 M5프로",
     "org": "가천대학교",
-    "amount": 2939210
+    "amount": 2939210,
+    "makers": {
+      "애플": 2939210
+    }
   },
   {
     "date": "2026-03",
     "title": "SSD) 전자견적 입찰 공고",
     "product": "",
     "org": "명지대학교",
-    "amount": 1947000
+    "amount": 1947000,
+    "makers": {
+      "기타·미분류": 1947000
+    }
   },
   {
     "date": "2026-02",
     "title": "마이크_보건행정과 견적",
     "product": "",
     "org": "수원여자대학교",
-    "amount": 93500
+    "amount": 93500,
+    "makers": {
+      "기타·미분류": 93500
+    }
   },
   {
     "date": "2026-02",
     "title": "납품",
     "product": "",
     "org": "(주)인퍼스",
-    "amount": 771000
+    "amount": 771000,
+    "makers": {
+      "기타·미분류": 771000
+    }
   },
   {
     "date": "2026-02",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
-    "amount": 2319900
+    "amount": 2319900,
+    "makers": {
+      "기타·미분류": 1051327,
+      "LG": 591716,
+      "애플": 243717,
+      "HP": 186585,
+      "삼성": 150990,
+      "DELL": 59317,
+      "엡손": 36248
+    }
   },
   {
     "date": "2026-02",
     "title": "기자재 물품사양서 혁신지원사업 국고(가구 9개 품목)",
     "product": "",
     "org": "수원여자대학교",
-    "amount": 16397700
+    "amount": 16397700,
+    "makers": {
+      "기타·미분류": 16397700
+    }
   },
   {
     "date": "2026-02",
     "title": "아산의학관 교육용 기자재(노트북) 구입",
     "product": "",
     "org": "울산대학교",
-    "amount": 31793000
+    "amount": 31793000,
+    "makers": {
+      "LG": 31793000
+    }
   },
   {
     "date": "2026-02",
     "title": "SSD외5품목견적",
     "product": "",
     "org": "수원여자대학교",
-    "amount": 15714600
+    "amount": 15714600,
+    "makers": {
+      "기타·미분류": 15714600
+    }
   },
   {
     "date": "2026-02",
     "title": "노트북컴퓨터 / 3D 스캐너 형상분석 시뮬레이션 시스템",
     "product": "LG 그램 Pro AI 40.6cm 외 2건",
     "org": "한국생산기술연구원",
-    "amount": 4108500
+    "amount": 4108500,
+    "makers": {
+      "LG": 3427600,
+      "기타·미분류": 680900
+    }
   },
   {
     "date": "2026-02",
     "title": "납품",
     "product": "",
     "org": "주식회사 위노스",
-    "amount": 840000
+    "amount": 840000,
+    "makers": {
+      "기타·미분류": 840000
+    }
   },
   {
     "date": "2026-02",
     "title": "명지대학교 M스타트업지원센터 실습용 조립컴퓨터 및 모니터 구입 계약",
     "product": "",
     "org": "명지대학교",
-    "amount": 3080000
+    "amount": 3080000,
+    "makers": {
+      "조립PC": 3080000
+    }
   },
   {
     "date": "2026-02",
     "title": "명지대학교 M스타트업지원센터 실습용 조립컴퓨터 및 모니터 구입 계약",
     "product": "",
     "org": "명지대학교",
-    "amount": 82410000
+    "amount": 82410000,
+    "makers": {
+      "조립PC": 82410000
+    }
   },
   {
     "date": "2026-02",
     "title": "연구용 태블릿 구입 (iPad Air 11 Wi-Fi 256GB - 퍼플)",
     "product": "",
     "org": "경희대학교",
-    "amount": 1030700
+    "amount": 1030700,
+    "makers": {
+      "애플": 1030700
+    }
   },
   {
     "date": "2026-02",
     "title": "연구용 물품구매(아이맥) *** 교수",
     "product": "",
     "org": "상명대학교",
-    "amount": 2669700
+    "amount": 2669700,
+    "makers": {
+      "애플": 2669700
+    }
   },
   {
     "date": "2026-02",
     "title": "인공지능데이터사시언스학과 데스크탑 5대 및 노트북 2대 구매",
     "product": "",
     "org": "세종대학교",
-    "amount": 12809500
+    "amount": 12809500,
+    "makers": {
+      "HP": 8893500,
+      "삼성": 3916000
+    }
   },
   {
     "date": "2026-02",
     "title": "한림성심대학교 창업지원센터 ' 복합기 SL-C1860FW ' 3대 구입 건",
     "product": "복합기",
     "org": "한림성심대학교 산학협력단",
-    "amount": 1689600
+    "amount": 1689600,
+    "makers": {
+      "기타·미분류": 1689600
+    }
   },
   {
     "date": "2026-02",
     "title": "한림성심대학교 기업협력센터 ' 복합기 SL-C1860FW ' 1대 구입 건",
     "product": "복합기",
     "org": "한림성심대학교 산학협력단",
-    "amount": 563200
+    "amount": 563200,
+    "makers": {
+      "기타·미분류": 563200
+    }
   },
   {
     "date": "2026-02",
     "title": "***교수 노트북PC",
     "product": "LG전자 2025 그램16 360",
     "org": "이화여자대학교",
-    "amount": 2559700
+    "amount": 2559700,
+    "makers": {
+      "LG": 2559700
+    }
   },
   {
     "date": "2026-01",
     "title": "반도체·ICT대학 산업경영공학과 전산장비(컴퓨터, 모니터, 태블릿) 구입 전자견적 입찰 공고",
     "product": "",
     "org": "명지대학교",
-    "amount": 2057000
+    "amount": 2057000,
+    "makers": {
+      "기타·미분류": 2057000
+    }
   },
   {
     "date": "2026-01",
     "title": "2025년 재학생 맞춤형 고용서비스 사업 상담용 웹캠 구매",
     "product": "",
     "org": "명지대학교",
-    "amount": 2960100
+    "amount": 2960100,
+    "makers": {
+      "기타·미분류": 2960100
+    }
   },
   {
     "date": "2026-01",
     "title": "건축대학 공간디자인학과 실습용 컴퓨터(1대) 구입 전자견적 입찰 공고",
     "product": "",
     "org": "명지대학교",
-    "amount": 1993200
+    "amount": 1993200,
+    "makers": {
+      "기타·미분류": 1993200
+    }
   },
   {
     "date": "2026-01",
     "title": "한국연구재단 통계학과 *** 노트북 구매요청",
     "product": "",
     "org": "고려대학교",
-    "amount": 2523400
+    "amount": 2523400,
+    "makers": {
+      "기타·미분류": 2523400
+    }
   },
   {
     "date": "2025-12",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
-    "amount": 5671600
+    "amount": 5671600,
+    "makers": {
+      "기타·미분류": 2570245,
+      "LG": 1446604,
+      "애플": 595830,
+      "HP": 456155,
+      "삼성": 369134,
+      "DELL": 145015,
+      "엡손": 88617
+    }
   },
   {
     "date": "2025-12",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
-    "amount": 14130600
+    "amount": 14130600,
+    "makers": {
+      "기타·미분류": 6403681,
+      "LG": 3604166,
+      "애플": 1484491,
+      "HP": 1136494,
+      "삼성": 919684,
+      "DELL": 361299,
+      "엡손": 220785
+    }
   },
   {
     "date": "2025-12",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
-    "amount": 71997090
+    "amount": 71997090,
+    "makers": {
+      "기타·미분류": 32627508,
+      "LG": 18363656,
+      "애플": 7563660,
+      "HP": 5790575,
+      "삼성": 4685901,
+      "DELL": 1840862,
+      "엡손": 1124928
+    }
   },
   {
     "date": "2025-12",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
-    "amount": 5671600
+    "amount": 5671600,
+    "makers": {
+      "기타·미분류": 2570245,
+      "LG": 1446604,
+      "애플": 595830,
+      "HP": 456155,
+      "삼성": 369134,
+      "DELL": 145015,
+      "엡손": 88617
+    }
   },
   {
     "date": "2025-12",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
-    "amount": 4189110
+    "amount": 4189110,
+    "makers": {
+      "기타·미분류": 1898413,
+      "LG": 1068479,
+      "애플": 440087,
+      "HP": 336921,
+      "삼성": 272647,
+      "DELL": 107110,
+      "엡손": 65453
+    }
   },
   {
     "date": "2025-12",
     "title": "2025년 10월 노트북 공동구매",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 2252800
+    "amount": 2252800,
+    "makers": {
+      "LG": 2252800
+    }
   },
   {
     "date": "2025-12",
     "title": "작업자 행동 학습용 베어본 시스템",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 4930200
+    "amount": 4930200,
+    "makers": {
+      "ASUS": 4930200
+    }
   },
   {
     "date": "2025-12",
     "title": "작업물 결함 탐지 AI 학습용 베어본 시스템",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 4930200
+    "amount": 4930200,
+    "makers": {
+      "ASUS": 4930200
+    }
   },
   {
     "date": "2025-12",
     "title": "납품",
     "product": "",
     "org": "수원여자대학교",
-    "amount": 49843200
+    "amount": 49843200,
+    "makers": {
+      "삼성": 49843200
+    }
   },
   {
     "date": "2025-12",
     "title": "납품",
     "product": "",
     "org": "고려대학교",
-    "amount": 18326000
+    "amount": 18326000,
+    "makers": {
+      "조립PC": 18326000
+    }
   },
   {
     "date": "2025-12",
     "title": "회의용 멀티비전",
     "product": "",
     "org": "한국기술교육대학교",
-    "amount": 4279000
+    "amount": 4279000,
+    "makers": {
+      "LG": 4279000
+    }
   },
   {
     "date": "2025-12",
     "title": "해석용 고속 연산 및 처리 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 9658000
+    "amount": 9658000,
+    "makers": {
+      "기타·미분류": 9658000
+    }
   },
   {
     "date": "2025-12",
     "title": "한국철도기술연구원 2025년 11월 노트북 공동구매",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 2519000
+    "amount": 2519000,
+    "makers": {
+      "기타·미분류": 2519000
+    }
   },
   {
     "date": "2025-12",
     "title": "국토교통과학기술진흥원 건축사회환경공학부 *** 노트북 구매요청",
     "product": "",
     "org": "고려대학교",
-    "amount": 2258300
+    "amount": 2258300,
+    "makers": {
+      "기타·미분류": 2258300
+    }
   },
   {
     "date": "2025-12",
     "title": "노트북(Macbook Pro 14) 구매",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 3143800
+    "amount": 3143800,
+    "makers": {
+      "애플": 3143800
+    }
   },
   {
     "date": "2025-11",
     "title": "***교수 그래픽카드(3)",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 15203100
+    "amount": 15203100,
+    "makers": {
+      "MSI": 15203100
+    }
   },
   {
     "date": "2025-11",
     "title": "갤럭시탭견적",
     "product": "",
     "org": "수원여자대학교",
-    "amount": 5978500
+    "amount": 5978500,
+    "makers": {
+      "삼성": 5978500
+    }
   },
   {
     "date": "2025-11",
     "title": "다랑어분류 인식용 워크스테이션",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 5095200
+    "amount": 5095200,
+    "makers": {
+      "조립PC": 5095200
+    }
   },
   {
     "date": "2025-11",
     "title": "산학협력단 연구과제 수행을 위한 기자재(데스크톱PC) 구입 공고",
     "product": "",
     "org": "명지대학교 산학협력단",
-    "amount": 7887000
+    "amount": 7887000,
+    "makers": {
+      "HP": 7887000
+    }
   },
   {
     "date": "2025-11",
     "title": "반도체ICT대학 정보통신공학 전공 컴퓨터 구입 전자견적 입찰 공고",
     "product": "",
     "org": "명지대학교",
-    "amount": 2574000
+    "amount": 2574000,
+    "makers": {
+      "애플": 2574000
+    }
   },
   {
     "date": "2025-11",
     "title": "엣지 AI 베어본 시스템",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 11836000
+    "amount": 11836000,
+    "makers": {
+      "엔비디아": 11836000
+    }
   },
   {
     "date": "2025-11",
     "title": "그래픽 연산처리장치 구매",
     "product": "",
     "org": "한국뇌연구원",
-    "amount": 23433300
+    "amount": 23433300,
+    "makers": {
+      "엔비디아": 23433300
+    }
   },
   {
     "date": "2025-11",
     "title": "Jetson Orin NX SUB Board 구매",
     "product": "",
     "org": "울산대학교 산학협력단",
-    "amount": 2460000
+    "amount": 2460000,
+    "makers": {
+      "엔비디아": 2460000
+    }
   },
   {
     "date": "2025-11",
     "title": "(견적공고)HUSS 사업단 비교과 프로그램 운영 및 교육,연구 활동에 필요한 기자재 구입",
     "product": "",
     "org": "상지대학교 HUSS사업단",
-    "amount": 10439000
+    "amount": 10439000,
+    "makers": {
+      "삼성": 8406200,
+      "애플": 2032800
+    }
   },
   {
     "date": "2025-11",
     "title": "***교수 그래픽처리장치(1)",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 7081800
+    "amount": 7081800,
+    "makers": {
+      "엔비디아": 7081800
+    }
   },
   {
     "date": "2025-11",
     "title": "2025년 10월 노트북 공동구매",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 2464000
+    "amount": 2464000,
+    "makers": {
+      "기타·미분류": 2464000
+    }
   },
   {
     "date": "2025-11",
     "title": "2025년 10월 노트북 공동구매",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 2046000
+    "amount": 2046000,
+    "makers": {
+      "LG": 2046000
+    }
   },
   {
     "date": "2025-11",
     "title": "식품영양학전공 레노버 노트북 구매",
     "product": "",
     "org": "덕성여자대학교",
-    "amount": 2549800
+    "amount": 2549800,
+    "makers": {
+      "레노버": 2549800
+    }
   },
   {
     "date": "2025-11",
     "title": "연구용 조립식 PC 및 모니터 구매(***)",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 1993200
+    "amount": 1993200,
+    "makers": {
+      "조립PC": 1993200
+    }
   },
   {
     "date": "2025-10",
     "title": "모니터 구매",
     "product": "글로벌전자 GX320QHD 베젤리스 QHD 모니터",
     "org": "성균관대학교산학협력단",
-    "amount": 187000
+    "amount": 187000,
+    "makers": {
+      "기타·미분류": 187000
+    }
   },
   {
     "date": "2025-10",
     "title": "태블릿 컴퓨터(iPad Pro 13 + apple pencil pro)",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 2489300
+    "amount": 2489300,
+    "makers": {
+      "애플": 2489300
+    }
   },
   {
     "date": "2025-10",
     "title": "연구실운영비: Macbook Air",
     "product": "",
     "org": "성균관대학교",
-    "amount": 2369400
+    "amount": 2369400,
+    "makers": {
+      "애플": 2369400
+    }
   },
   {
     "date": "2025-10",
     "title": "임베디드보드 ***(***) 교수",
     "product": "",
     "org": "숭실대학교산학협력단",
-    "amount": 11880000
+    "amount": 11880000,
+    "makers": {
+      "엔비디아": 11880000
+    }
   },
   {
     "date": "2025-10",
     "title": "산학협력단 연구과제 수행을 위한 기자재(노트북) 구입 공고",
     "product": "",
     "org": "명지대학교 산학협력단",
-    "amount": 3949000
+    "amount": 3949000,
+    "makers": {
+      "삼성": 3949000
+    }
   },
   {
     "date": "2025-10",
     "title": "운영체제 실험실(***) 맥북13 에어",
     "product": "",
     "org": "숭실대학교산학협력단",
-    "amount": 3492500
+    "amount": 3492500,
+    "makers": {
+      "애플": 3492500
+    }
   },
   {
     "date": "2025-10",
     "title": "공통 수요 PC 등(8월)",
     "product": "",
     "org": "한국기술교육대학교",
-    "amount": 9020000
+    "amount": 9020000,
+    "makers": {
+      "삼성": 9020000
+    }
   },
   {
     "date": "2025-10",
     "title": "산업경영공학과 노트북 구매",
     "product": "갤럭시북4 프로360 문스톤그레이",
     "org": "한국외국어대학교 글로벌캠퍼스",
-    "amount": 21692000
+    "amount": 21692000,
+    "makers": {
+      "삼성": 21692000
+    }
   },
   {
     "date": "2025-10",
     "title": "업무용 태블릿 (아이패드 및 주변기기) 구매",
     "product": "",
     "org": "광운대학교",
-    "amount": 6558200
+    "amount": 6558200,
+    "makers": {
+      "애플": 6558200
+    }
   },
   {
     "date": "2025-10",
     "title": "산업용 프로세싱 엣지 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 4698100
+    "amount": 4698100,
+    "makers": {
+      "엔비디아": 4698100
+    }
   },
   {
     "date": "2025-10",
     "title": "(견적요청)HUSS 사업단 사무실 집기비품 (데스크탑 PC 및 모니터) 구매 견적요청",
     "product": "",
     "org": "상지대학교 HUSS사업단",
-    "amount": 4986300
+    "amount": 4986300,
+    "makers": {
+      "삼성": 4986300
+    }
   },
   {
     "date": "2025-09",
     "title": "TOF카메라센서모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 6048900
+    "amount": 6048900,
+    "makers": {
+      "기타·미분류": 6048900
+    }
   },
   {
     "date": "2025-09",
     "title": "강관압입기 자율작업용 고성능 연산 임베디드 컴퓨팅 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 7477800
+    "amount": 7477800,
+    "makers": {
+      "엔비디아": 7161000,
+      "삼성": 316800
+    }
   },
   {
     "date": "2025-09",
     "title": "재직 교원 *** 맥북에어 구매",
     "product": "",
     "org": "성균관대학교",
-    "amount": 2911700
+    "amount": 2911700,
+    "makers": {
+      "애플": 2911700
+    }
   },
   {
     "date": "2025-09",
     "title": "실험용 아이패드",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 649000
+    "amount": 649000,
+    "makers": {
+      "애플": 649000
+    }
   },
   {
     "date": "2025-09",
     "title": "태블릿 컴퓨터 구매",
     "product": "",
     "org": "성균관대학교",
-    "amount": 1256200
+    "amount": 1256200,
+    "makers": {
+      "기타·미분류": 1256200
+    }
   },
   {
     "date": "2025-09",
     "title": "애플 노트북 외 2건 구입",
     "product": "",
     "org": "울산대학교 산학협력단",
-    "amount": 5802500
+    "amount": 5802500,
+    "makers": {
+      "애플": 5802500
+    }
   },
   {
     "date": "2025-09",
     "title": "2025년도 노트북 공동구매 8월",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 2804000
+    "amount": 2804000,
+    "makers": {
+      "LG": 2804000
+    }
   },
   {
     "date": "2025-09",
     "title": "전자칠판 구매",
     "product": "",
     "org": "인하대학교",
-    "amount": 4292200
+    "amount": 4292200,
+    "makers": {
+      "기타·미분류": 4292200
+    }
   },
   {
     "date": "2025-09",
     "title": "***교수 노트북PC(1)-2",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 1666500
+    "amount": 1666500,
+    "makers": {
+      "기타·미분류": 1666500
+    }
   },
   {
     "date": "2025-09",
     "title": "***교수 노트북PC(1)-2",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 1666500
+    "amount": 1666500,
+    "makers": {
+      "기타·미분류": 1666500
+    }
   },
   {
     "date": "2025-09",
     "title": "***교수 태블릿PC(1)-2",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 1103300
+    "amount": 1103300,
+    "makers": {
+      "기타·미분류": 1103300
+    }
   },
   {
     "date": "2025-09",
     "title": "명지대학교 산학협력단 연구과제 수행을 위한 기자재(NI-9230 모듈) 구입 공고",
     "product": "",
     "org": "명지대학교 산학협력단",
-    "amount": 5599990
+    "amount": 5599990,
+    "makers": {
+      "기타·미분류": 5599990
+    }
   },
   {
     "date": "2025-09",
     "title": "사무, 설계 및 데이터 분석용 노트북 구매",
     "product": "",
     "org": "한국기초과학지원연구원",
-    "amount": 6597800
+    "amount": 6597800,
+    "makers": {
+      "LG": 6597800
+    }
   },
   {
     "date": "2025-08",
     "title": "MacBook Air 13 미드나이트 구입",
     "product": "",
     "org": "울산대학교 산학협력단",
-    "amount": 3240600
+    "amount": 3240600,
+    "makers": {
+      "애플": 3240600
+    }
   },
   {
     "date": "2025-08",
     "title": "***교수 프린터(1)",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 599500
+    "amount": 599500,
+    "makers": {
+      "기타·미분류": 599500
+    }
   },
   {
     "date": "2025-08",
     "title": "***교수 노트북PC(1)-3",
     "product": "",
     "org": "이화여자대학교 산학협력단",
-    "amount": 1361800
+    "amount": 1361800,
+    "makers": {
+      "기타·미분류": 1361800
+    }
   },
   {
     "date": "2025-08",
     "title": "***교수 노트북PC(MAC)(1)",
     "product": "",
     "org": "이화여자대학교",
-    "amount": 2083400
+    "amount": 2083400,
+    "makers": {
+      "기타·미분류": 2083400
+    }
   },
   {
     "date": "2025-08",
     "title": "GPU",
     "product": "",
     "org": "(주)이노가드",
-    "amount": 21258600
+    "amount": 21258600,
+    "makers": {
+      "기타·미분류": 21258600
+    }
   },
   {
     "date": "2025-07",
     "title": "갤럭시북5 프로",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 3621200
+    "amount": 3621200,
+    "makers": {
+      "삼성": 3621200
+    }
   },
   {
     "date": "2025-07",
     "title": "태블릿컴퓨터 구매_경찰청",
     "product": "",
     "org": "경찰청",
-    "amount": 1300000
+    "amount": 1300000,
+    "makers": {
+      "삼성": 1300000
+    }
   },
   {
     "date": "2025-07",
     "title": "***/GPU NVIDIA A6000_2EA 연구용",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 15985200
+    "amount": 15985200,
+    "makers": {
+      "엔비디아": 15985200
+    }
   },
   {
     "date": "2025-07",
     "title": "***교수 태블릿PC(1)",
     "product": "",
     "org": "이화여자대학교",
-    "amount": 932800
+    "amount": 932800,
+    "makers": {
+      "기타·미분류": 932800
+    }
   },
   {
     "date": "2025-06",
     "title": "2025년5월2차노트북공동구매",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 1636800
+    "amount": 1636800,
+    "makers": {
+      "기타·미분류": 1636800
+    }
   },
   {
     "date": "2025-06",
     "title": "에어컨 구매",
     "product": "",
     "org": "인하대학교",
-    "amount": 6927800
+    "amount": 6927800,
+    "makers": {
+      "LG": 6927800
+    }
   },
   {
     "date": "2025-06",
     "title": "냉방기 구매",
     "product": "",
     "org": "인하대학교",
-    "amount": 6813400
+    "amount": 6813400,
+    "makers": {
+      "LG": 6813400
+    }
   },
   {
     "date": "2025-06",
     "title": "GPU",
     "product": "",
     "org": "(주)이노가드",
-    "amount": 5060000
+    "amount": 5060000,
+    "makers": {
+      "기타·미분류": 5060000
+    }
   },
   {
     "date": "2025-06",
     "title": "장애인콜택시 서버 운영체제 라이선스 구매",
     "product": "",
     "org": "서울시설공단",
-    "amount": 14060000
+    "amount": 14060000,
+    "makers": {
+      "기타·미분류": 14060000
+    }
   },
   {
     "date": "2025-06",
     "title": "에어컨(LG 휘센, 설치포함)",
     "product": "",
     "org": "광운대학교",
-    "amount": 2169200
+    "amount": 2169200,
+    "makers": {
+      "LG": 2169200
+    }
   },
   {
     "date": "2025-06",
     "title": "토목환경공학과 기자재(프린터) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 500500
+    "amount": 500500,
+    "makers": {
+      "기타·미분류": 500500
+    }
   },
   {
     "date": "2025-06",
     "title": "월파관측장비(그래픽 카드) 구매",
     "product": "",
     "org": "행정안전부 국립재난안전연구원",
-    "amount": 17831000
+    "amount": 17831000,
+    "makers": {
+      "엔비디아": 17831000
+    }
   },
   {
     "date": "2025-06",
     "title": "한림성심대학교부속한림유치원 스탠드형 냉난방기 1대 구입 및 설치",
     "product": "",
     "org": "한림성심대학교 산학협력단",
-    "amount": 1714900
+    "amount": 1714900,
+    "makers": {
+      "기타·미분류": 1714900
+    }
   },
   {
     "date": "2025-05",
     "title": "아열대 스마트팜 온실 및 연구관리관 건립공사(전기) 관급자재(복합환경제어시스템) 구입",
     "product": "",
     "org": "경상북도 영천시 농업기술센터",
-    "amount": 61445200
+    "amount": 61445200,
+    "makers": {
+      "기타·미분류": 61445200
+    }
   },
   {
     "date": "2025-05",
     "title": "***교수 노트북PC(MAC)(1)",
     "product": "",
     "org": "이화여자대학교",
-    "amount": 1833700
+    "amount": 1833700,
+    "makers": {
+      "기타·미분류": 1833700
+    }
   },
   {
     "date": "2025-05",
     "title": "노트북구매",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 1951400
+    "amount": 1951400,
+    "makers": {
+      "기타·미분류": 1951400
+    }
   },
   {
     "date": "2025-05",
     "title": "***교수 노트북PC(MAC)(1)",
     "product": "",
     "org": "이화여자대학교",
-    "amount": 2024000
+    "amount": 2024000,
+    "makers": {
+      "기타·미분류": 2024000
+    }
   },
   {
     "date": "2025-05",
     "title": "바이오헬스 빅데이터·ICT·AI 융·복합분야 혁신플랫폼(GUIP) 기자재(냉장고 외 1종) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 1532300
+    "amount": 1532300,
+    "makers": {
+      "기타·미분류": 1532300
+    }
   },
   {
     "date": "2025-04",
     "title": "소하천 재난관리 기술개발 전산장비(노트북 컴퓨터) 구매",
     "product": "",
     "org": "행정안전부 국립재난안전연구원",
-    "amount": 2938000
+    "amount": 2938000,
+    "makers": {
+      "LG": 2938000
+    }
   },
   {
     "date": "2025-04",
     "title": "산학협력단 연구과제 수행을 위한 기자재(맥북프로) 구입 공고",
     "product": "",
     "org": "명지대학교",
-    "amount": 4160200
+    "amount": 4160200,
+    "makers": {
+      "애플": 4160200
+    }
   },
   {
     "date": "2025-04",
     "title": "임베디드 시스템 엣지 모듈",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 3611300
+    "amount": 3611300,
+    "makers": {
+      "엔비디아": 3611300
+    }
   },
   {
     "date": "2025-04",
     "title": "식품영양학과 기자재(냉난방기) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 3313200
+    "amount": 3313200,
+    "makers": {
+      "LG": 3313200
+    }
   },
   {
     "date": "2025-04",
     "title": "식품생명공학과 기자재(냉난방기) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 1378300
+    "amount": 1378300,
+    "makers": {
+      "기타·미분류": 1378300
+    }
   },
   {
     "date": "2025-03",
     "title": "한국어교육센터 신규 강의실 수업 기자재(이동식거치대) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 1570800
+    "amount": 1570800,
+    "makers": {
+      "기타·미분류": 1570800
+    }
   },
   {
     "date": "2025-03",
     "title": "2024년 육군 노트북 조달_육군군수사령부",
     "product": "",
     "org": "조달청",
-    "amount": 5491071
+    "amount": 5491071,
+    "makers": {
+      "Getac": 5491071
+    }
   },
   {
     "date": "2025-03",
     "title": "2024년 육군 노트북 조달_육군군수사령부",
     "product": "",
     "org": "조달청",
-    "amount": 16473213
+    "amount": 16473213,
+    "makers": {
+      "Getac": 16473213
+    }
   },
   {
     "date": "2025-03",
     "title": "2024년 육군 노트북 조달_육군군수사령부",
     "product": "",
     "org": "조달청",
-    "amount": 27455360
+    "amount": 27455360,
+    "makers": {
+      "Getac": 27455360
+    }
   },
   {
     "date": "2025-03",
     "title": "모니터_한국기초과학지원연구원_삼성",
     "product": "",
     "org": "한국기초과학지원연구원",
-    "amount": 1078000
+    "amount": 1078000,
+    "makers": {
+      "삼성": 1078000
+    }
   },
   {
     "date": "2025-03",
     "title": "납품",
     "product": "",
     "org": "한국철도기술연구원",
-    "amount": 822800
+    "amount": 822800,
+    "makers": {
+      "기타·미분류": 822800
+    }
   },
   {
     "date": "2025-03",
     "title": "노트북 구매",
     "product": "",
     "org": "인하대학교 산학협력단",
-    "amount": 2439800
+    "amount": 2439800,
+    "makers": {
+      "기타·미분류": 2439800
+    }
   },
   {
     "date": "2025-03",
     "title": "홀로닉 생산 시스템 모니터링 서버 제어용 태블릿",
     "product": "",
     "org": "한국생산기술연구원",
-    "amount": 4186600
+    "amount": 4186600,
+    "makers": {
+      "애플": 4186600
+    }
   },
   {
     "date": "2025-03",
     "title": "2024년 육군 노트북 조달_육군군수사령부",
     "product": "",
     "org": "조달청",
-    "amount": 21964288
+    "amount": 21964288,
+    "makers": {
+      "Getac": 21964288
+    }
   },
   {
     "date": "2025-03",
     "title": "2024년 육군 노트북 조달_육군군수사령부",
     "product": "",
     "org": "조달청",
-    "amount": 5491070
+    "amount": 5491070,
+    "makers": {
+      "Getac": 5491070
+    }
   },
   {
     "date": "2025-02",
     "title": "ESG 경영 종이없는 행정을 위한 회의용 태블릿PC 및 노트북 구매",
     "product": "",
     "org": "인천가톨릭대학교",
-    "amount": 8992500
+    "amount": 8992500,
+    "makers": {
+      "삼성": 8992500
+    }
   },
   {
     "date": "2025-02",
     "title": "ESG 경영 종이없는 행정을 위한 회의용 태블릿PC 및 노트북 구매",
     "product": "",
     "org": "인천가톨릭대학교",
-    "amount": 26334000
+    "amount": 26334000,
+    "makers": {
+      "삼성": 26334000
+    }
   },
   {
     "date": "2025-02",
     "title": "정보자원 관제 모니터링 시스템 구축_서일대학",
     "product": "",
     "org": "서일대학교",
-    "amount": 7499800
+    "amount": 7499800,
+    "makers": {
+      "삼성": 7499800
+    }
   },
   {
     "date": "2025-02",
     "title": "***교수 모니터(1)",
     "product": "삼성 스마트모니터",
     "org": "이화여자대학교",
-    "amount": 511500
+    "amount": 511500,
+    "makers": {
+      "삼성": 511500
+    }
   },
   {
     "date": "2025-02",
     "title": "기자재(iPad Air 13 등 20점) 구입_명지전문대학",
     "product": "",
     "org": "명지전문대학",
-    "amount": 13211000
+    "amount": 13211000,
+    "makers": {
+      "애플": 13211000
+    }
   },
   {
     "date": "2025-02",
     "title": "삼성 갤럭시북4 프로, 벽걸이TV(75인치), 냉장고(255L) 구매",
     "product": "",
     "org": "세종대학교",
-    "amount": 6356900
+    "amount": 6356900,
+    "makers": {
+      "삼성": 6356900
+    }
   },
   {
     "date": "2025-02",
     "title": "노트북 구매",
     "product": "LG그램14",
     "org": "성균관대학교",
-    "amount": 1258400
+    "amount": 1258400,
+    "makers": {
+      "LG": 1258400
+    }
   },
   {
     "date": "2025-02",
     "title": "LG QHD 모니터 ***",
     "product": "",
     "org": "성균관대학교산학협력단",
-    "amount": 371800
+    "amount": 371800,
+    "makers": {
+      "LG": 371800
+    }
   },
   {
     "date": "2025-01",
     "title": "3D프린터 구매",
     "product": "",
     "org": "성균관대학교",
-    "amount": 3894000
+    "amount": 3894000,
+    "makers": {
+      "기타·미분류": 3894000
+    }
   },
   {
     "date": "2025-01",
     "title": "2024년 정보통신대학 실험실습기자재(데이터수집보드) 구매",
     "product": "",
     "org": "서울과학기술대학교",
-    "amount": 30130000
+    "amount": 30130000,
+    "makers": {
+      "NI": 30130000
+    }
   },
   {
     "date": "2025-01",
     "title": "광운인공지능고등학교 2024학년도 도제학교 기자재 노트북컴퓨터 구입",
     "product": "",
     "org": "서울특별시교육청 광운인공지능고등학교",
-    "amount": 37829400
+    "amount": 37829400,
+    "makers": {
+      "삼성": 31174000,
+      "LG": 6655400
+    }
   },
   {
     "date": "2024-12",
     "title": "2024년 통합성과관리시스템 유지관리 용역",
     "product": "",
     "org": "김포시청",
-    "amount": 6266200
+    "amount": 6266200,
+    "makers": {
+      "기타·미분류": 6266200
+    }
   },
   {
     "date": "2024-12",
     "title": "과학특강 기자재(3D프린터) 구매",
     "product": "",
     "org": "국립대구과학관",
-    "amount": 4950000
+    "amount": 4950000,
+    "makers": {
+      "Bambu Lab": 4950000
+    }
   },
   {
     "date": "2024-12",
     "title": "상업용 부동산 민간데이터 구매",
     "product": "",
     "org": "서울특별시",
-    "amount": 8982500
+    "amount": 8982500,
+    "makers": {
+      "기타·미분류": 8982500
+    }
   },
   {
     "date": "2024-12",
     "title": "소프트웨어전공 기자재(3D프린터) 구입(재입찰포함)",
     "product": "",
     "org": "가천대학교",
-    "amount": 2440900
+    "amount": 2440900,
+    "makers": {
+      "기타·미분류": 2440900
+    }
   },
   {
     "date": "2024-12",
     "title": "기계공학전공 P-실무프로젝트 기자재(3D 프린터) 구입",
     "product": "",
     "org": "가천대학교",
-    "amount": 1670000
+    "amount": 1670000,
+    "makers": {
+      "Bambu Lab": 1670000
+    }
   },
   {
     "date": "2024-11",
     "title": "시설 과채류 순환식 수경재배 양액 재활용 기술보급시범 (농업용 배액살균장치) 물품구입",
     "product": "",
     "org": "영농조합법인 육인농장",
-    "amount": 70563300
+    "amount": 70563300,
+    "makers": {
+      "기타·미분류": 70563300
+    }
   },
   {
     "date": "2024-11",
     "title": "2023년도 실험실습기자재(인공지능 임베디드 플랫폼) 구입",
     "product": "",
     "org": "국립군산대학교",
-    "amount": 16500000
+    "amount": 16500000,
+    "makers": {
+      "엔비디아": 16500000
+    }
   },
   {
     "date": "2024-09",
     "title": "시설 과채류 순환식 수경재배 양액 재활용 기술보급시범(농업용 배액살균장치) 물품구매 컨설팅_육인농장",
     "product": "",
     "org": "영농조합법인 육인농장",
-    "amount": 3300000
+    "amount": 3300000,
+    "makers": {
+      "기타·미분류": 3300000
+    }
   },
   {
     "date": "2024-09",
     "title": "2024년 통합성과관리시스템 유지관리 용역",
     "product": "",
     "org": "김포시청",
-    "amount": 6260100
+    "amount": 6260100,
+    "makers": {
+      "기타·미분류": 6260100
+    }
   },
   {
     "date": "2024-09",
     "title": "상업용 부동산 민간데이터 구매",
     "product": "",
     "org": "서울특별시",
-    "amount": 33440000
+    "amount": 33440000,
+    "makers": {
+      "기타·미분류": 33440000
+    }
   },
   {
     "date": "2024-07",
     "title": "2024년 통합성과관리시스템 유지관리 용역",
     "product": "",
     "org": "김포시청",
-    "amount": 2086700
+    "amount": 2086700,
+    "makers": {
+      "기타·미분류": 2086700
+    }
   }
 ]

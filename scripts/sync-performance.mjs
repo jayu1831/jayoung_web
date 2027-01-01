@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { makerShares, byKeyword, splitAmount, OTHER } from './maker.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const coreDir = process.env.BID_CORE_DIR || path.resolve(root, '../BID/core');
@@ -50,7 +51,7 @@ const needsReview = (title, org) => {
 
 const db = new Database(dbPath, { readonly: true, fileMustExist: true });
 const rows = db.prepare(`
-  SELECT id, notice_number, contract_date, notice_name, org_name,
+  SELECT id, notice_number, site, contract_date, notice_name, org_name,
          contract_amount, statement, itemization FROM contracts
    WHERE cancelled = 0 AND contract_date <> ''
    ORDER BY contract_date DESC, id DESC
@@ -113,7 +114,7 @@ for (const row of rows) {
   const key = [date, org, title, amount].join('|').replace(/\s/g, '');
   if (seen.has(key)) continue;
   seen.add(key);
-  items.push({ date, title, product: override?.product ?? mainItem(row), org: maskPerson(org), amount });
+  items.push({ date, title, product: override?.product ?? mainItem(row), org: maskPerson(org), amount, site: row.site || '' });
 }
 
 // DB 경로가 틀리거나 비어 있을 때 기존 실적이 통째로 지워지지 않게 막는다.
@@ -147,6 +148,34 @@ for (const minus of ledger.filter((row) => row.amount < 0)) {
   if (pair) cancelled.add(pair).add(minus);
 }
 
+// 제조사별 금액. 계약의 품목(거래명세서 → 내역서 → 견적 초안)을 우선하고, 없으면 품명·사업명으로 가린다.
+// maker-overrides.json 은 거래명세서·견적서를 확인해 직접 지정한 값이다. { "계약ID": "제조사" | { "제조사": 금액비중 } }
+const makerOverrides = readJson(path.join(root, 'src/data/maker-overrides.json'), {});
+const fixedShares = (value) => {
+  if (typeof value === 'string') return { [value]: 1 };
+  const total = Object.values(value).reduce((sum, weight) => sum + weight, 0);
+  return Object.fromEntries(Object.entries(value).map(([maker, weight]) => [maker, weight / total]));
+};
+const contractShares = (row, contract) => makerShares(
+  contract ? [
+    parse(contract.statement)?.items,
+    parse(contract.itemization)?.items,
+    ...draftQueries.map((query) => parse(query.get(contract.notice_number)?.items)),
+  ] : [],
+  [row.item, contract?.notice_name, contract && mainItem(contract)],
+);
+// 계산서가 여러 장으로 나뉜 계약은 계산서의 품명이 가장 정확하다('외 N건'은 여러 품목이라 제외).
+const sharesOf = (row, contract) => {
+  if (contract && makerOverrides[contract.id]) return fixedShares(makerOverrides[contract.id]);
+  const shares = contractShares(row, contract);
+  const own = !/외\s?\d/.test(row.item || '') && byKeyword(row.item);
+  const split = contract && ledger.filter((other) => other.contract_id === contract.id && other.amount > 0).length > 1;
+  return own && (split || shares[OTHER] > 0.5) ? { [own]: 1 } : shares;
+};
+// 장부에 빠져 보정한 (-)계산서는 같은 거래처·금액의 원본 제조사를 따른다.
+const originalOf = (row) => ledger.find((other) => other !== row && other.contract_id &&
+  Math.abs(other.amount) === Math.abs(row.amount) && sameParty(other.party, row.party));
+
 const invoices = ledger.filter((row) => !cancelled.has(row)).map((row) => {
   const contract = row.contract_id ? contractById.get(row.contract_id) : undefined;
   const override = (contract && overrides[contract.id]) || undefined;
@@ -155,13 +184,16 @@ const invoices = ledger.filter((row) => !cancelled.has(row)).map((row) => {
   if (!override && needsReview(title, org)) title = '';
   const rawItem = String(row.item || '').replace(/\s+/g, ' ').trim();
   const product = /교수|010-\d{3,4}/.test(rawItem) ? '' : shorten(rawItem) || (contract ? mainItem(contract) : '');
-  return { date: row.doc_date.slice(0, 7), title: title || product || '납품', product, org: maskPerson(org), amount: row.amount };
+  const source = !row.contract_id && originalOf(row);
+  const shares = source ? sharesOf(source, contractById.get(source.contract_id)) : sharesOf(row, contract);
+  return { date: row.doc_date.slice(0, 7), title: title || product || '납품', product, org: maskPerson(org), amount: row.amount, makers: splitAmount(row.amount, shares) };
 });
 db.close();
+const unknown = invoices.reduce((sum, row) => sum + (row.makers[OTHER] || 0), 0);
 if (invoices.length === 0) throw new Error('세금계산서가 0건이라 저장하지 않습니다.');
 
 fs.writeFileSync(path.join(root, 'src/data/invoices.json'), JSON.stringify(invoices, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'src/data/performance.json'), JSON.stringify(items, null, 2) + '\n');
 // 보류 목록에는 원문 사업명이 있으므로 git 에 올리지 않는다.
 fs.writeFileSync(path.join(root, 'performance.held.json'), JSON.stringify(held, null, 2) + '\n');
-console.log(`세금계산서 ${invoices.length}건, 계약 ${items.length}건 / 보류 ${held.length}건 (performance.held.json)`);
+console.log(`세금계산서 ${invoices.length}건, 계약 ${items.length}건 / 보류 ${held.length}건 (performance.held.json) / 제조사 미분류 ${unknown.toLocaleString()}원`);
