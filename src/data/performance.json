@@ -468,7 +468,7 @@
     "title": "태블릿 구매(2026-VC32-100)",
     "product": "iPad Pro 13 CTO",
     "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
-    "amount": null,
+    "amount": 3185600,
     "site": "g2b"
   },
   {
@@ -521,6 +521,22 @@
   },
   {
     "date": "2026-10",
+    "title": "정보통신기획평가원 전기전자공학부 컴퓨터 서버 구매",
+    "product": "DGX Spark Grace Blackwell, DGX Spark GB10 Grace Blackwell Su… 외 1건",
+    "org": "고려대학교산학협력단",
+    "amount": 17996000,
+    "site": "koreauniversity"
+  },
+  {
+    "date": "2026-10",
+    "title": "한국인터넷진흥원 사이버보안학과 조립컴퓨터 구매",
+    "product": "GPU — 지포스 RTX 5070 Ti 외 8건",
+    "org": "고려대학교산학협력단",
+    "amount": 9552400,
+    "site": "koreauniversity"
+  },
+  {
+    "date": "2026-10",
     "title": "G-LAMP 포닥 *** MAC MINI M5 PRO",
     "product": "MAC MINI M5 PRO 18 Core CPU / 20 Core GPU",
     "org": "숭실대학교산학협력단",
@@ -558,6 +574,14 @@
     "org": "한국전자통신연구원",
     "amount": 43571000,
     "site": "etri_bid"
+  },
+  {
+    "date": "2026-10",
+    "title": "한국연구재단 컴퓨터학과 컴퓨터서버 구매",
+    "product": "컴퓨터서버 (NVIDIA DGX Spark), DGX Spark GB10",
+    "org": "고려대학교산학협력단",
+    "amount": 8833000,
+    "site": "koreauniversity"
   },
   {
     "date": "2026-09",
@@ -641,6 +665,14 @@
   },
   {
     "date": "2026-09",
+    "title": "고성능 노트북 컴퓨터 구입",
+    "product": "노트북(MSI 타이탄 18 HX 드래곤 에디션 )",
+    "org": "가천대학교 산학협력단",
+    "amount": 11528000,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-09",
     "title": "데이터 분석용 노트북 구입",
     "product": "MacBook Pro 16 CTO",
     "org": "가천대학교 산학협력단",
@@ -721,6 +753,14 @@
   },
   {
     "date": "2026-08",
+    "title": "수내 일체형 GPU 구입",
+    "product": "GIGABYTE AORUS GeForce RTX 5090 XTREME WATERFORCE, 추천 모델번호 G…",
+    "org": "가천대학교 산학협력단",
+    "amount": 16896000,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-08",
     "title": "K-SCAP 기능 개발 및 시험용 노트북 외 1건",
     "product": "MacBook Pro 14 CTO M5 Pro 18코어 CPU 20코어 GPU 64GB 메모리 1TB SSD… 외 1건",
     "org": "한국전자통신연구원",
@@ -793,6 +833,14 @@
   },
   {
     "date": "2026-08",
+    "title": "사무, 설계 및 데이터 분석용 노트북 구매",
+    "product": "",
+    "org": "한국기초과학지원연구원",
+    "amount": 3234000,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-08",
     "title": "2026년 우수연구자지원과제 기자재(태블릿 PC) 구입",
     "product": "태블릿 PC (Apple iPad Pro 13 Wi-Fi + Cellular 1TB Nano-texture … 외 5건",
     "org": "가천대학교",
@@ -856,6 +904,14 @@
     "site": "ebiz4u"
   },
   {
+    "date": "2026-08",
+    "title": "사무용 노트북 및 SW 구매",
+    "product": "LG그램 프로16 Ultra 5 32GB 512GB,16ZD90TP-GX59K 외 3건",
+    "org": "한국방사선진흥협회",
+    "amount": 3113000,
+    "site": "g2b"
+  },
+  {
     "date": "2026-07",
     "title": "맥북 프로",
     "product": "MacBook Pro 14 CTO M5 Pro 15코어 CPU 16코어 GPU 48GB 메모리 1TB SSD…",
@@ -881,10 +937,34 @@
   },
   {
     "date": "2026-07",
+    "title": "갤럭시북5 구입",
+    "product": "삼성 갤럭시북5 울트라5 S2 16GB 512GB Win11 Pro, NT750XHW-A51A 외 1건",
+    "org": "가천대학교 산학협력단",
+    "amount": 3627800,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-07",
+    "title": "정보통신기획평가원 전기전자공학부 노트북 구매",
+    "product": "LG전자 2026 그램 14 Ultra5 512GB·16GB WIN11,14ZD90S-GX5VK",
+    "org": "고려대학교",
+    "amount": 1648900,
+    "site": "korea-university"
+  },
+  {
+    "date": "2026-07",
     "title": "노트북",
     "product": "삼성 갤럭시북 5 Ultra7 255U 32GB 512GB Win11, NT750XHD",
     "org": "한국기초과학지원연구원",
     "amount": 2418900,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-07",
+    "title": "사무, 설계 및 데이터 분석용 컴퓨터(노트북)",
+    "product": "LG그램북 Ultra7 255H 32GB 1TB RTX5050 Win11, 17Z90TR-ED7WK",
+    "org": "한국기초과학지원연구원",
+    "amount": 3683900,
     "site": "g2b"
   },
   {
@@ -894,6 +974,14 @@
     "org": "한국생산기술연구원",
     "amount": 17804600,
     "site": "g2b_nara"
+  },
+  {
+    "date": "2026-07",
+    "title": "보건과학대학 글로벌헬스텍연구소 스탠바이미2 Max 구매건",
+    "product": "LG 32인치 이동식모니터 스탠바이미2 Max, 32LX6BEGA",
+    "org": "고려대학교",
+    "amount": 1342000,
+    "site": "korea-university"
   },
   {
     "date": "2026-07",
@@ -929,6 +1017,14 @@
   },
   {
     "date": "2026-06",
+    "title": "사무용PC구매",
+    "product": "메모리 삼성 데스크탑 DDR5-5600 64GB(32GBX2) PC5 44800 외 8건",
+    "org": "한국기초과학지원연구원",
+    "amount": 4709650,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-06",
     "title": "***교수 노트북PC(1)",
     "product": "",
     "org": "이화여자대학교",
@@ -937,10 +1033,26 @@
   },
   {
     "date": "2026-06",
+    "title": "선내 독립형 에지 AI 서버 제작",
+    "product": "GPU MSI 지포스 RTX 5090 Ventus 3X OC 32GB 외 10건",
+    "org": "한국해양과학기술원 부설 선박해양플랜트연구소",
+    "amount": 12754940,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-06",
     "title": "행정용(정보인프라팀) 전산기기(노트북) 구입",
     "product": "MacBook Pro 14 M5프로 15CPU, 16GPU, 24GB 1TB, SSD, MGDR4KH/A",
     "org": "가천대학교",
     "amount": 3223000,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-06",
+    "title": "(비임상)보행촬상시스템용 Laptop",
+    "product": "ASUS ROG STRIX G16 64GB SSD 2TB, G615LM-S5168W",
+    "org": "오송첨단의료산업진흥재단",
+    "amount": 4310900,
     "site": "g2b"
   },
   {
@@ -1041,6 +1153,14 @@
   },
   {
     "date": "2026-04",
+    "title": "태블릿 PC(아이패드 프로 11)",
+    "product": "Apple iPad Pro 11 Wi-Fi 512GB Silver MDWN4KH/A 외 2건",
+    "org": "숙명여자대학교",
+    "amount": 2349600,
+    "site": "sookmyung"
+  },
+  {
+    "date": "2026-04",
     "title": "***교수 모니터(MAC)(1)",
     "product": "MAC Studio Display MFF04KH/A",
     "org": "이화여자대학교",
@@ -1097,6 +1217,14 @@
   },
   {
     "date": "2026-03",
+    "title": "한국연구재단 생명과학부 노트북 구매",
+    "product": "LG 그램 Pro AI 2026 16Z90U-KU7WK 외 1건",
+    "org": "고려대학교산학협력단",
+    "amount": 3517800,
+    "site": "korea-university"
+  },
+  {
+    "date": "2026-03",
     "title": "빔프로젝터",
     "product": "",
     "org": "숙명여자대학교",
@@ -1110,6 +1238,22 @@
     "org": "가천대학교",
     "amount": 1370600,
     "site": "g2b"
+  },
+  {
+    "date": "2026-03",
+    "title": "대사체 데이터 프로세싱을 위한 업무용 데스크탑 구매",
+    "product": "",
+    "org": "한국기초과학지원연구원",
+    "amount": 7091700,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-03",
+    "title": "세종테크노파크 전자및정보공학과 노트북 구매",
+    "product": "Lenovo LEGION Pro 5 16AFR10 83F2000WKR",
+    "org": "고려대학교산학협력단",
+    "amount": 3974300,
+    "site": "korea-university"
   },
   {
     "date": "2026-03",
@@ -1174,6 +1318,14 @@
     "org": "상명대학교",
     "amount": 2669700,
     "site": "ebiz4u"
+  },
+  {
+    "date": "2026-01",
+    "title": "2025년 재학생 맞춤형 고용서비스 사업 상담용 웹캠 구매",
+    "product": "",
+    "org": "명지대학교",
+    "amount": 2960100,
+    "site": "starbill"
   },
   {
     "date": "2026-01",
@@ -1329,6 +1481,14 @@
   },
   {
     "date": "2025-11",
+    "title": "(견적공고)HUSS 사업단 비교과 프로그램 운영 및 교육,연구 활동에 필요한 기자재 구입",
+    "product": "",
+    "org": "상지대학교 HUSS사업단",
+    "amount": 10439000,
+    "site": "manual"
+  },
+  {
+    "date": "2025-11",
     "title": "2025년 하반기 노트북 외 구입",
     "product": "",
     "org": "한국지질자원연구원",
@@ -1341,6 +1501,14 @@
     "product": "",
     "org": "고려대학교",
     "amount": 2258300,
+    "site": "koreauniversity"
+  },
+  {
+    "date": "2025-11",
+    "title": "컴퓨터융합소프트웨어학과 실험실습용·교육용 컴퓨터 구입",
+    "product": "",
+    "org": "고려대학교",
+    "amount": 18326000,
     "site": "koreauniversity"
   },
   {
@@ -1441,6 +1609,14 @@
   },
   {
     "date": "2025-10",
+    "title": "(견적요청)HUSS 사업단 사무실 집기비품 (데스크탑 PC 및 모니터) 구매 견적요청",
+    "product": "",
+    "org": "상지대학교 HUSS사업단",
+    "amount": 4986300,
+    "site": "manual"
+  },
+  {
+    "date": "2025-10",
     "title": "산학협력단 연구과제 수행을 위한 기자재(노트북) 구입 공고",
     "product": "",
     "org": "명지대학교 산학협력단",
@@ -1470,6 +1646,14 @@
     "org": "숭실대학교산학협력단",
     "amount": 11880000,
     "site": "ebiz4u"
+  },
+  {
+    "date": "2025-09",
+    "title": "2025학년도 실험실습기자재 구매(전자기기)",
+    "product": "",
+    "org": "수원여자대학교",
+    "amount": 49843200,
+    "site": "g2b_nara"
   },
   {
     "date": "2025-09",
@@ -1673,6 +1857,22 @@
   },
   {
     "date": "2025-06",
+    "title": "에어컨 구매",
+    "product": "",
+    "org": "인하대학교",
+    "amount": 6927800,
+    "site": "manual"
+  },
+  {
+    "date": "2025-06",
+    "title": "냉방기 구매",
+    "product": "",
+    "org": "인하대학교",
+    "amount": 6813400,
+    "site": "manual"
+  },
+  {
+    "date": "2025-06",
     "title": "2025년5월2차노트북공동구매",
     "product": "",
     "org": "한국철도기술연구원",
@@ -1805,6 +2005,14 @@
     "product": "",
     "org": "가천대학교",
     "amount": 1378300,
+    "site": "g2b"
+  },
+  {
+    "date": "2025-03",
+    "title": "한국어교육센터 신규 강의실 수업 기자재(이동식거치대) 구입",
+    "product": "",
+    "org": "가천대학교",
+    "amount": 1570800,
     "site": "g2b"
   },
   {

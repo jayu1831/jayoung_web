@@ -615,7 +615,7 @@
   },
   {
     "date": "2026-10",
-    "title": "조립PC 라이젠7 RTX 5070 Ti",
+    "title": "한국인터넷진흥원 사이버보안학과 조립컴퓨터 구매",
     "product": "조립PC 라이젠7 RTX 5070 Ti",
     "org": "고려대학교산학협력단",
     "amount": 9552400,
@@ -710,7 +710,7 @@
   },
   {
     "date": "2026-10",
-    "title": "NVIDIA DGX Spark",
+    "title": "한국연구재단 컴퓨터학과 컴퓨터서버 구매",
     "product": "NVIDIA DGX Spark",
     "org": "고려대학교산학협력단",
     "amount": 8833000,
@@ -720,7 +720,7 @@
   },
   {
     "date": "2026-10",
-    "title": "NVIDIA DGX Spark",
+    "title": "정보통신기획평가원 전기전자공학부 컴퓨터 서버 구매",
     "product": "NVIDIA DGX Spark",
     "org": "고려대학교산학협력단",
     "amount": 17996000,
@@ -1157,7 +1157,7 @@
   },
   {
     "date": "2026-08",
-    "title": "LG전자 2026 그램 14 Ultra5 512GB·16GB WIN11,14ZD90S-GX5VK",
+    "title": "정보통신기획평가원 전기전자공학부 노트북 구매",
     "product": "LG전자 2026 그램 14 Ultra5 512GB·16GB WIN11,14ZD90S-GX5VK",
     "org": "고려대학교",
     "amount": 1648900,
@@ -1261,7 +1261,7 @@
   },
   {
     "date": "2026-07",
-    "title": "ASUS ROG STRIX G16 64GB SSD 2TB, G615LM-S5168W",
+    "title": "(비임상)보행촬상시스템용 Laptop",
     "product": "ASUS ROG STRIX G16 64GB SSD 2TB, G615LM-S5168W",
     "org": "오송첨단의료산업진흥재단",
     "amount": 4310900,
@@ -1423,7 +1423,7 @@
     "date": "2026-05",
     "title": "태블릿 PC(아이패드 프로 11)",
     "product": "Apple iPad Pro 11 Wi-Fi 512GB Silver MDWN4KH/A 외 2건",
-    "org": "***",
+    "org": "숙명여자대학교",
     "amount": 2349600,
     "makers": {
       "애플": 2349600
@@ -1482,7 +1482,7 @@
   },
   {
     "date": "2026-04",
-    "title": "LG 그램 Pro AI 2026 16Z90U-KU7WK 외 1건",
+    "title": "한국연구재단 생명과학부 노트북 구매",
     "product": "LG 그램 Pro AI 2026 16Z90U-KU7WK 외 1건",
     "org": "고려대학교산학협력단",
     "amount": 3517800,
@@ -1493,7 +1493,7 @@
   },
   {
     "date": "2026-04",
-    "title": "Lenovo LEGION Pro 5 16AFR10 83F2000WKR",
+    "title": "세종테크노파크 전자및정보공학과 노트북 구매",
     "product": "Lenovo LEGION Pro 5 16AFR10 83F2000WKR",
     "org": "고려대학교산학협력단",
     "amount": 3974300,
@@ -1895,7 +1895,7 @@
   },
   {
     "date": "2025-12",
-    "title": "납품",
+    "title": "2025학년도 실험실습기자재 구매(전자기기)",
     "product": "",
     "org": "수원여자대학교",
     "amount": 49843200,
@@ -1905,7 +1905,7 @@
   },
   {
     "date": "2025-12",
-    "title": "납품",
+    "title": "컴퓨터융합소프트웨어학과 실험실습용·교육용 컴퓨터 구입",
     "product": "",
     "org": "고려대학교",
     "amount": 18326000,
@@ -2557,9 +2557,9 @@
   },
   {
     "date": "2025-05",
-    "title": "납품",
+    "title": "***교수 노트북PC(MAC)(1)",
     "product": "",
-    "org": "명지대학교 산학협력단",
+    "org": "이화여자대학교",
     "amount": 2024000,
     "makers": {
       "기타·미분류": 2024000
