@@ -144,6 +144,46 @@
     "site": "g2b"
   },
   {
+    "date": "2026-12",
+    "title": "노트북 구매(애플 맥북 프로 14 (M6))",
+    "product": "MacBook Pro 14 M6 12코어 CPU 12코어 GPU 32GB 메모리 1TB SSD 스페이스블랙,…",
+    "org": "성균관대학교산학협력단",
+    "amount": 3666300,
+    "site": "ebiz4u"
+  },
+  {
+    "date": "2026-12",
+    "title": "명지대학교 정보통신공학전공 전산장비(Mac mini) 구입 전자견적 입찰 공고",
+    "product": "Mac mini M6 12코어 CPU 12코어 GPU 16GB 메모리 512GB SSD, MHQL4KH/A",
+    "org": "명지대학교",
+    "amount": 1840839,
+    "site": "starbill"
+  },
+  {
+    "date": "2026-12",
+    "title": "***교수 노트북PC(MAC)(1)",
+    "product": "MacBook Air 15 M5 10코어 CPU 10코어 GPU 16GB 메모리 512GB SSD 실버, M…",
+    "org": "이화여자대학교 산학협력단",
+    "amount": 2300100,
+    "site": "ebiz4u"
+  },
+  {
+    "date": "2026-12",
+    "title": "노트북 구입",
+    "product": "MacBook Pro 14 CTO",
+    "org": "가천대학교 산학협력단",
+    "amount": 4813600,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-12",
+    "title": "서버용 PC 구입",
+    "product": "Mac mini CTO",
+    "org": "가천대학교 산학협력단",
+    "amount": 2327600,
+    "site": "g2b"
+  },
+  {
     "date": "2026-11",
     "title": "Jetson Orin NX SUPER Developer Kit(16GB)+모니터",
     "product": "Jetson Orin NX SUPER Developer Stand Alone Kit",
@@ -1652,15 +1692,6 @@
     "settled": true
   },
   {
-    "date": "2025-11",
-    "title": "면세 계산서 매출",
-    "product": "",
-    "org": "온라인·기타",
-    "amount": 2336400,
-    "site": "online",
-    "settled": true
-  },
-  {
     "date": "2025-10",
     "title": "산학협력단 연구과제 수행을 위한 기자재(데스크톱PC) 구입 공고",
     "product": "",
@@ -1675,6 +1706,15 @@
     "org": "성균관대학교산학협력단",
     "amount": 2489300,
     "site": "ebiz4u"
+  },
+  {
+    "date": "2025-10",
+    "title": "기술도서 (하드카피 3, 전자파일 3) 구매대행 건",
+    "product": "",
+    "org": "울산대학교 산학협력단",
+    "amount": 2336400,
+    "site": "ebiz4u",
+    "settled": true
   },
   {
     "date": "2025-10",

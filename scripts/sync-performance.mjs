@@ -57,9 +57,30 @@ const db = new Database(dbPath, { readonly: true, fileMustExist: true });
 const rows = db.prepare(`
   SELECT id, notice_number, site, contract_date, notice_name, org_name,
          contract_amount, statement, itemization FROM contracts
-   WHERE cancelled = 0 AND contract_date <> ''
+   WHERE cancelled = 0 AND (contract_date <> '' OR coalesce(contract_amount, 0) = 0)
    ORDER BY contract_date DESC, id DESC
 `).all();
+
+// 낙찰 기준: 계약금액·계약일이 아직 없는 낙찰 건은 투찰금액(부가세 포함)과 투찰 마감일로 집계한다.
+// CORE 에 계약금액·계약일을 입력하면 그 값이 우선한다.
+const awardDrafts = ['estimate_drafts', 'bm_drafts'].map((table) =>
+  db.prepare(`SELECT items FROM ${table} WHERE notice_number = ? ORDER BY id DESC LIMIT 1`));
+const awardResult = db.prepare('SELECT bid_amount FROM bid_results WHERE notice_number = ?');
+const deadlineOf = db.prepare('SELECT deadline FROM bidding_notices WHERE notice_number = ? LIMIT 1');
+for (const row of rows) {
+  if (row.contract_date) continue;
+  let amount = awardResult.get(row.notice_number)?.bid_amount || 0;
+  for (const query of awardDrafts) {
+    if (amount) break;
+    let list = [];
+    try { list = JSON.parse(query.get(row.notice_number)?.items) || []; } catch { /* 작성 내역 없음 */ }
+    amount = Math.round(list.reduce((sum, x) => sum + (Number(x.total) || (Number(x.price) || 0) * (Number(x.qty) || 1) * 1.1), 0));
+  }
+  const day = String(deadlineOf.get(row.notice_number)?.deadline || '').match(/20\d\d-\d\d-\d\d/g)?.at(-1);
+  if (!amount || !day) continue;
+  row.contract_amount = amount;
+  row.contract_date = day;
+}
 
 // 대표품명: 금액이 가장 큰 품목 하나 + "외 N건".
 // 거래명세서 → 내역서 → 견적 초안 → 매출 장부 순으로 품목이 있는 첫 자료를 쓴다.
@@ -105,6 +126,7 @@ const billedIds = new Set(db.prepare("SELECT DISTINCT contract_id FROM doc_ledge
   .map((row) => row.contract_id));
 
 for (const row of rows) {
+  if (!row.contract_date) continue;
   const override = overrides[row.id];
   if (override === false) continue;
 
@@ -128,6 +150,8 @@ for (const row of rows) {
     continue;
   }
   const item = { date, title, product: override?.product ?? mainItem(row), org: displayOrg(org), amount, site: row.site || '' };
+  // 면세 계산서로 끝난 계약 — 세금계산서 장부에 없으므로 수주잔액에서 뺀다.
+  if (override?.settled) item.settled = true;
   const group = { item, ids: [row.id], billed };
   seen.set(key, group);
   groups.push(group);
