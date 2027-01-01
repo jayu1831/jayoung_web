@@ -1,0 +1,122 @@
+// CORE 계약 DB(읽기 전용) → src/data/performance.json
+// 실행: npm run sync:performance
+// 공개 항목: 연월·프로젝트명·대표품명·발주처·계약금액. 담당자·실수요자는 읽지 않는다.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const coreDir = process.env.BID_CORE_DIR || path.resolve(root, '../BID/core');
+const dbPath = process.env.BID_DB || 'C:/BID/shared.db';
+const Database = createRequire(path.join(coreDir, 'package.json'))('better-sqlite3');
+
+const readJson = (file, fallback) =>
+  fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
+
+// { "계약ID": false }  → 숨김
+// { "계약ID": { "title": "...", "product": "...", "org": "..." } } → 직접 고쳐서 공개
+const overrides = readJson(path.join(root, 'src/data/performance.overrides.json'), {});
+
+function cleanTitle(raw) {
+  return raw
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\((당초|변경|재공고|재공고입찰|입찰|\d차견적|취합|분할 \d)\)/g, ' ')
+    .replace(/^\s*(재공고입찰|\d-\d{8}-\d+)\s*/g, '')
+    // 교수 이름은 *** 로 가린다. '신임교수정착'처럼 교수 뒤에 말이 이어지면 이름이 아니다.
+    .replace(/(?<![가-힣*])[가-힣]{2,4}(?=\s?교수(님)?(?![가-힣]))/g, '***')
+    // 가린 이름 앞뒤의 구분 기호는 공백으로 바꾼다.
+    .replace(/_\s*(?=\*\*\*\s?교수)/g, ' ')
+    .replace(/(\*\*\*\s?교수(님)?)\s*[_\/]/g, '$1 ')
+    .replace(/\s*\((조달요구번호\s*)?[\d-]{8,}(,\s*[가-힣]{2,4})?\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// 사람 이름이 남았을 수 있는 제목은 자동 공개하지 않는다.
+const ITEM_WORDS = /\((노트북|모니터|컴퓨터|프린터|맥미니|아이맥|태블릿|재공고)\)/g;
+const needsReview = (title, org) => {
+  const rest = title.replace(ITEM_WORDS, '').replace(/\*\*\*\s?교수/g, '');
+  return !title || !org ||
+    /교수님|[가-힣]교수\/|교원|연구원\/|포닥|_|\/|\d{4}-\d{3,}|\([가-힣]{3}\)/.test(rest) ||
+    /교수|자유로운영혼/.test(org);
+};
+
+const db = new Database(dbPath, { readonly: true, fileMustExist: true });
+const rows = db.prepare(`
+  SELECT id, notice_number, contract_date, notice_name, org_name,
+         contract_amount, statement, itemization FROM contracts
+   WHERE cancelled = 0 AND contract_date <> ''
+   ORDER BY contract_date DESC, id DESC
+`).all();
+
+// 대표품명: 금액이 가장 큰 품목 하나 + "외 N건".
+// 거래명세서 → 내역서 → 견적 초안 → 매출 장부 순으로 품목이 있는 첫 자료를 쓴다.
+const draftQueries = ['estimate_drafts', 'bm_drafts'].map((table) =>
+  db.prepare(`SELECT items FROM ${table} WHERE notice_number = ? ORDER BY id DESC LIMIT 1`));
+const ledgerQuery = db.prepare(
+  "SELECT item FROM doc_ledger WHERE contract_id = ? AND kind = 'sales' AND item <> '' ORDER BY amount DESC LIMIT 1");
+
+const parse = (text) => { try { return JSON.parse(text); } catch { return null; } };
+const toNumber = (value) => Number(String(value ?? '').replace(/[^\d.]/g, '')) || 0;
+const lineAmount = (item) => toNumber(item.supply) || toNumber(item.unitPrice ?? item.price) * (toNumber(item.qty) || 1);
+
+function mainItem(row) {
+  const sources = [
+    () => parse(row.statement)?.items,
+    () => parse(row.itemization)?.items,
+    ...draftQueries.map((query) => () => parse(query.get(row.notice_number)?.items)),
+  ];
+  for (const source of sources) {
+    const list = source();
+    if (!Array.isArray(list)) continue;
+    const named = list
+      .map((item) => ({ name: String(item.name || item.spec || item.model || '').replace(/\s+/g, ' ').trim(), amount: lineAmount(item) }))
+      .filter((item) => item.name);
+    if (named.length === 0) continue;
+    const top = named.reduce((best, item) => (item.amount > best.amount ? item : best));
+    return shorten(top.name) + (named.length > 1 ? ` 외 ${named.length - 1}건` : '');
+  }
+  return shorten(String(ledgerQuery.get(row.id)?.item || '').replace(/\s+/g, ' ').trim());
+}
+
+function shorten(name) {
+  name = name.replace(/^(.{3,30}?) \1(?= )/, '$1').replace(/[\s,]+(?=$| 외 )/g, '');
+  if (/교수|010-\d{3,4}/.test(name)) return '';
+  return name.length > 60 ? name.slice(0, 60) + '…' : name;
+}
+
+const items = [];
+const held = [];
+const seen = new Set();
+
+for (const row of rows) {
+  const override = overrides[row.id];
+  if (override === false) continue;
+
+  const title = override?.title ?? cleanTitle(row.notice_name || '');
+  const org = override?.org ?? (row.org_name || '').replace('ETRI(견적요청)', '한국전자통신연구원').trim();
+  if (!override && needsReview(title, org)) {
+    held.push({ id: row.id, date: row.contract_date, title: row.notice_name, org: row.org_name });
+    continue;
+  }
+
+  // 같은 계약이 (당초)/변경 두 줄로 들어온 경우를 합친다.
+  const date = row.contract_date.slice(0, 7);
+  const amount = row.contract_amount > 0 ? row.contract_amount : null;
+  const key = [date, org, title, amount].join('|').replace(/\s/g, '');
+  if (seen.has(key)) continue;
+  seen.add(key);
+  items.push({ date, title, product: override?.product ?? mainItem(row), org, amount });
+}
+
+// DB 경로가 틀리거나 비어 있을 때 기존 실적이 통째로 지워지지 않게 막는다.
+if (items.length === 0) throw new Error('공개할 실적이 0건이라 저장하지 않습니다.');
+
+db.close();
+
+fs.writeFileSync(path.join(root, 'src/data/performance.json'), JSON.stringify(items, null, 2) + '\n');
+// 보류 목록에는 원문 사업명이 있으므로 git 에 올리지 않는다.
+fs.writeFileSync(path.join(root, 'performance.held.json'), JSON.stringify(held, null, 2) + '\n');
+console.log(`공개 ${items.length}건 / 보류 ${held.length}건 (performance.held.json)`);
