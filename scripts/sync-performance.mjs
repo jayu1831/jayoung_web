@@ -40,6 +40,10 @@ function cleanTitle(raw) {
 const maskPerson = (org) =>
   /^[김이박최정강조윤장임한오서신권황안송류유전홍][가-힣]{2}$/.test(org) && !/[청원단소회대]$/.test(org) ? '***' : org;
 
+// 화면에 보일 발주처 이름을 바꾼다. 계약과 실적에 함께 적용한다.
+const ORG_NAMES = { '(주)이노가드': '이노가드(연세대학교산학협력단)' };
+const displayOrg = (org) => ORG_NAMES[org] ?? maskPerson(org);
+
 // 사람 이름이 남았을 수 있는 제목은 자동 공개하지 않는다.
 const ITEM_WORDS = /\((노트북|모니터|컴퓨터|프린터|맥미니|아이맥|태블릿|재공고)\)/g;
 const needsReview = (title, org) => {
@@ -114,7 +118,7 @@ for (const row of rows) {
   const key = [date, org, title, amount].join('|').replace(/\s/g, '');
   if (seen.has(key)) continue;
   seen.add(key);
-  items.push({ date, title, product: override?.product ?? mainItem(row), org: maskPerson(org), amount, site: row.site || '' });
+  items.push({ date, title, product: override?.product ?? mainItem(row), org: displayOrg(org), amount, site: row.site || '' });
 }
 
 // DB 경로가 틀리거나 비어 있을 때 기존 실적이 통째로 지워지지 않게 막는다.
@@ -186,7 +190,7 @@ const invoices = ledger.filter((row) => !cancelled.has(row)).map((row) => {
   const product = /교수|010-\d{3,4}/.test(rawItem) ? '' : shorten(rawItem) || (contract ? mainItem(contract) : '');
   const source = !row.contract_id && originalOf(row);
   const shares = source ? sharesOf(source, contractById.get(source.contract_id)) : sharesOf(row, contract);
-  return { date: row.doc_date.slice(0, 7), title: title || product || '납품', product, org: maskPerson(org), amount: row.amount, makers: splitAmount(row.amount, shares) };
+  return { date: row.doc_date.slice(0, 7), title: title || product || '납품', product, org: displayOrg(org), amount: row.amount, makers: splitAmount(row.amount, shares) };
 });
 db.close();
 const unknown = invoices.reduce((sum, row) => sum + (row.makers[OTHER] || 0), 0);
