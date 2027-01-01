@@ -37,9 +37,10 @@ export default function BidCalendarModal({ onClose }: { onClose: () => void }) {
             ✕
           </button>
         </div>
-        <p className="text-white/60 text-sm mb-4">
-          자유로운영혼 입찰시스템이 여러 입찰사이트에서 수집한 IT·전산장비 공고와 ETRI 입찰공고의 마감 일정입니다. 하루 한 번 갱신되며, 정확한
-          내용은 각 입찰사이트의 공고를 확인해 주세요.
+        <p className="text-white/60 text-sm leading-relaxed mb-4">
+          자유로운영혼 입찰시스템은 AI 에이전트를 활용해 여러 기관의 입찰사이트를 손쉽게 추가하고, 입찰업체가 참가할 수 있는
+          공고를 수집합니다. 입찰서의 제품 규격서를 분석해 제조사와 모델을 선정하고, 온라인과 오프라인 가격 분석으로 경쟁력 있는
+          금액을 제시해 자동으로 투찰합니다. 현재 운영 중인 이 시스템에서 입찰 캘린더 부분만 공개합니다.
         </p>
 
         <div className="flex flex-wrap gap-2 mb-4">
