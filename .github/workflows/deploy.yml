@@ -1,4 +1,4 @@
-name: Vercel Deployment
+name: Build check
 
 on:
   push:
@@ -26,11 +26,4 @@ jobs:
     - name: Build project
       run: npm run build
       
-    - name: Deploy to Vercel
-      uses: amondnet/vercel-action@v25
-      with:
-        vercel-token: ${{ secrets.VERCEL_TOKEN }}
-        vercel-org-id: ${{ secrets.ORG_ID }}
-        vercel-project-id: ${{ secrets.PROJECT_ID }}
-        vercel-args: '--prod'
-
+    
