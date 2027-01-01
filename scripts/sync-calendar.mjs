@@ -44,7 +44,8 @@ for (const row of db.prepare('SELECT notice_name, deadline, site FROM bidding_no
   // 'YYYY-MM-DD HH:mm~YYYY-MM-DD HH:mm' 은 끝 시각이 마감이다.
   const end = [...String(row.deadline || '').matchAll(/(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?/g)].at(-1);
   if (!end || end[1] < from || end[1] > to || !SITES[row.site]) continue;
-  const text = String(row.notice_name || '').toLowerCase();
+  // '프로그램'이 LG '그램' 키워드에 걸리지 않게 뺀다.
+  const text = String(row.notice_name || '').toLowerCase().replace(/프로그램/g, ' ');
   if (!include.some((w) => has(text, w)) || exclude.some((w) => has(text, w))) continue;
   const item = { date: end[1], time: end[2] || '', title: maskTitle(row.notice_name), site: SITES[row.site] };
   const key = `${item.date}|${item.title}|${item.site}`;
