@@ -23,6 +23,55 @@ const financials: Record<string, { cost: number; revenue: number; netIncome: num
 
 type Plan = { year: string; sales: number; cost: number; profit: number };
 
+const earlyPlan: Plan[] = [
+  { year: "2024", sales: 100, cost: 173, profit: -73 },
+  { year: "2025", sales: 500, cost: 755, profit: -51 },
+  { year: "2026", sales: 1500, cost: 1524, profit: -1.6 },
+];
+const growthPlan: Plan[] = [
+  { year: "2027", sales: 5000, cost: 4104, profit: 17.92 },
+  { year: "2028", sales: 10000, cost: 7507, profit: 24.93 },
+  { year: "2029", sales: 20000, cost: 13508, profit: 32.46 },
+  { year: "2030", sales: 30000, cost: 20239, profit: 32.42 },
+];
+
+// 계획(회색)과 실적(파랑)을 나란히 그린다. 규모 차이가 커서 그림마다 눈금이 따로다.
+function PlanChart({ title, rows, plan, actual }: {
+  title: string;
+  rows: Plan[];
+  plan: (row: Plan) => number;
+  actual: (year: string) => number | undefined;
+}) {
+  const max = Math.max(...rows.map((row) => Math.max(plan(row), actual(row.year) ?? 0)));
+  const bar = (value: number, color: string, label: string) => (
+    <div title={`${label} ${Math.round(value).toLocaleString('ko-KR')}백만원`} className="flex-1 max-w-[2.5rem] h-full flex flex-col justify-end items-center">
+      <span className="text-[11px] text-white/80 tabular-nums mb-1">{Math.round(value).toLocaleString('ko-KR')}</span>
+      <div className={`w-full rounded-t ${color}`} style={{ height: `${(value / max) * 85}%` }} />
+    </div>
+  );
+  return (
+    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+      <h5 className="text-sm font-bold text-white mb-3">{title}</h5>
+      <div className="flex gap-2 h-44 border-b border-white/20">
+        {rows.map((row) => {
+          const value = actual(row.year);
+          return (
+            <div key={row.year} className="flex-1 flex justify-center gap-0.5">
+              {bar(plan(row), 'bg-slate-400', `${row.year} 계획`)}
+              {value !== undefined && bar(value, 'bg-blue-500', `${row.year} 실적`)}
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex gap-2 mt-1">
+        {rows.map((row) => (
+          <div key={row.year} className="flex-1 text-center text-xs text-white/60">{row.year}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ClosedPlanTable({ rows }: { rows: Plan[] }) {
   const won = (value: number) => Math.round(value).toLocaleString('ko-KR');
   const tone = (good: boolean) => (good ? 'font-bold text-green-400' : 'font-bold text-red-400');
@@ -1074,11 +1123,7 @@ export default function Home() {
                   <PlanTable
                     profitLabel="이익률(%)"
                     profitClass="text-red-400"
-                    rows={[
-                      { year: "2024", sales: 100, cost: 173, profit: -73 },
-                      { year: "2025", sales: 500, cost: 755, profit: -51 },
-                      { year: "2026", sales: 1500, cost: 1524, profit: -1.6 }
-                    ]}
+                    rows={earlyPlan}
                   />
                 </div>
 
@@ -1088,12 +1133,7 @@ export default function Home() {
                   <PlanTable
                     profitLabel="영업이익률(%)"
                     profitClass="text-green-400"
-                    rows={[
-                      { year: "2027", sales: 5000, cost: 4104, profit: 17.92 },
-                      { year: "2028", sales: 10000, cost: 7507, profit: 24.93 },
-                      { year: "2029", sales: 20000, cost: 13508, profit: 32.46 },
-                      { year: "2030", sales: 30000, cost: 20239, profit: 32.42 }
-                    ]}
+                    rows={growthPlan}
                   />
                 </div>
 
@@ -1137,19 +1177,31 @@ export default function Home() {
                           </div>
                         </div>
                       </div>
-                
-                {/* Graph Image */}
-                <div className="p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
-                  <h4 className="text-xl font-bold text-white mb-4">상세 그래프</h4>
-                  <div className="w-full rounded-lg overflow-hidden">
-                    <img
-                      src="/Graph.jpg"
-                      alt="중장기 사업목표 그래프"
-                      className="w-full h-auto rounded-lg"
-                      style={{ maxHeight: '400px', objectFit: 'contain' }}
-                    />
+              </div>
+
+              {/* 두 단 아래 전체 폭: 계획 대비 실적 그래프 */}
+              <div className="lg:col-span-2 p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <h4 className="text-xl font-bold text-white">계획 대비 실적 그래프</h4>
+                  <div className="flex items-center gap-4 text-xs text-white/70">
+                    <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm bg-slate-400" />계획</span>
+                    <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-sm bg-blue-500" />실적</span>
                   </div>
                 </div>
+                <div className="grid md:grid-cols-3 gap-4">
+                  <PlanChart title="매출 · 창업초기" rows={earlyPlan} plan={(row) => row.sales} actual={(year) => actualSales[year]} />
+                  <PlanChart
+                    title="비용 · 창업초기"
+                    rows={earlyPlan}
+                    plan={(row) => row.cost}
+                    actual={(year) => (financials[year] ? financials[year].cost / 1e6 : undefined)}
+                  />
+                  <PlanChart title="매출 · 창업성장기" rows={growthPlan} plan={(row) => row.sales} actual={(year) => actualSales[year]} />
+                </div>
+                <p className="text-white/50 text-xs mt-3">
+                  단위: 백만원. 그림마다 눈금이 다릅니다. 매출 실적은 세금계산서 기준(부가세 포함), 비용 실적은 표준재무제표
+                  기준(부가세 제외)이며 2026년 비용은 결산 전입니다.
+                </p>
               </div>
             </div>
           </div>
