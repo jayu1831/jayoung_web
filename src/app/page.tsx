@@ -1,11 +1,16 @@
 'use client';
 import { useState, useEffect } from 'react';
 import PerformanceModal from './PerformanceModal';
+import dynamic from 'next/dynamic';
+
+// 공고 데이터가 커서 캘린더를 열 때만 내려받는다.
+const BidCalendarModal = dynamic(() => import('./BidCalendarModal'), { ssr: false });
 
 export default function Home() {
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [showVisionModal, setShowVisionModal] = useState(false);
   const [showPerformanceModal, setShowPerformanceModal] = useState(false);
+  const [showCalendarModal, setShowCalendarModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   
   // 폼 상태 관리
@@ -206,6 +211,7 @@ export default function Home() {
                 <a href="#services" className="text-white/80 hover:text-white px-6 py-3 rounded-full text-lg font-medium transition-all duration-300 hover:bg-white/10">서비스</a>
                 <a href="#portfolio" className="text-white/80 hover:text-white px-6 py-3 rounded-full text-lg font-medium transition-all duration-300 hover:bg-white/10">포트폴리오</a>
                 <a href="#contact" className="text-white/80 hover:text-white px-6 py-3 rounded-full text-lg font-medium transition-all duration-300 hover:bg-white/10">연락처</a>
+                <button onClick={() => setShowCalendarModal(true)} className="text-white/80 hover:text-white px-6 py-3 rounded-full text-lg font-medium transition-all duration-300 hover:bg-white/10">입찰캘린더</button>
               </div>
             </div>
           </div>
@@ -246,6 +252,9 @@ export default function Home() {
               </button>
               <button onClick={() => setShowContactModal(true)} className="px-12 py-6 border-2 border-white/30 text-white rounded-full font-bold text-xl transition-all duration-300 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm">
                 견적 문의
+              </button>
+              <button onClick={() => setShowCalendarModal(true)} className="px-12 py-6 border-2 border-white/30 text-white rounded-full font-bold text-xl transition-all duration-300 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm">
+                📅 입찰 캘린더
               </button>
             </div>
           </div>
@@ -1046,6 +1055,9 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* 입찰 캘린더 모달 */}
+      {showCalendarModal && <BidCalendarModal onClose={() => setShowCalendarModal(false)} />}
 
       {/* 실적 모달 */}
       {showPerformanceModal && (

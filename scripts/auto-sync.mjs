@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = ['src/data/performance.json', 'src/data/invoices.json'];
+const CALENDAR = 'src/data/calendar.json';
 const MESSAGE = 'chore: 실적 자동 갱신';
 
 const run = (cmd, args) =>
@@ -39,7 +40,14 @@ try {
     throw new Error(`건수가 ${before} → ${after} 로 줄어서 중단`);
   }
 
-  if (git('status', '--porcelain', '--', ...DATA)) git('commit', '-m', MESSAGE, '--', ...DATA);
+  // 캘린더는 공고 수가 날마다 달라 건수 검사를 하지 않고, 실패해도 실적 갱신은 계속한다.
+  try {
+    log(run(process.execPath, ['scripts/sync-calendar.mjs']));
+  } catch (error) {
+    log(`캘린더 갱신 실패: ${(error.stderr || error.message).toString().trim()}`);
+  }
+  const files = [...DATA, CALENDAR];
+  if (git('status', '--porcelain', '--', ...files)) git('commit', '-m', MESSAGE, '--', ...files);
   if (git('rev-list', '--count', 'origin/main..HEAD') === '0') {
     log('변경 없음');
   } else {

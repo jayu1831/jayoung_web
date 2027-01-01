@@ -1,0 +1,113 @@
+import { useState } from 'react';
+import notices from '../data/calendar.json';
+
+const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+const SITES = Array.from(new Set(notices.map((n) => n.site))).sort();
+const pad = (n: number) => String(n).padStart(2, '0');
+const keyOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+export default function BidCalendarModal({ onClose }: { onClose: () => void }) {
+  const today = keyOf(new Date());
+  const [month, setMonth] = useState(today.slice(0, 7));
+  const [selected, setSelected] = useState(today);
+  const [site, setSite] = useState('전체');
+
+  const list = site === '전체' ? notices : notices.filter((n) => n.site === site);
+  const counts = new Map<string, number>();
+  for (const n of list) counts.set(n.date, (counts.get(n.date) ?? 0) + 1);
+
+  const [year, mon] = month.split('-').map(Number);
+  const blanks = new Date(year, mon - 1, 1).getDay();
+  const days = new Date(year, mon, 0).getDate();
+  const first = notices[0].date.slice(0, 7);
+  const last = notices[notices.length - 1].date.slice(0, 7);
+  const move = (step: number) => {
+    const next = keyOf(new Date(year, mon - 1 + step, 1)).slice(0, 7);
+    setMonth(next);
+    setSelected(next === today.slice(0, 7) ? today : `${next}-01`);
+  };
+  const dayList = list.filter((n) => n.date === selected);
+
+  return (
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-4 sm:p-8 max-w-5xl w-full max-h-[90vh] overflow-y-auto border border-white/20">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">📅 입찰 캘린더</h2>
+          <button onClick={onClose} aria-label="닫기" className="text-white/60 hover:text-white text-3xl">
+            ✕
+          </button>
+        </div>
+        <p className="text-white/60 text-sm mb-4">
+          자유로운영혼 입찰시스템이 여러 입찰사이트에서 수집한 IT·전산장비 공고의 마감 일정입니다. 하루 한 번 갱신되며, 정확한
+          내용은 각 입찰사이트의 공고를 확인해 주세요.
+        </p>
+
+        <div className="flex flex-wrap gap-2 mb-4">
+          {['전체', ...SITES].map((value) => (
+            <button
+              key={value}
+              onClick={() => setSite(value)}
+              className={`px-3 py-1 rounded-full border text-sm ${
+                value === site ? 'bg-white text-slate-900 border-white' : 'text-white/70 border-white/20 hover:text-white'
+              }`}
+            >
+              {value}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex justify-center items-center gap-6 mb-3 text-white">
+          <button onClick={() => move(-1)} disabled={month <= first} aria-label="이전 달" className="px-3 text-xl disabled:opacity-20">
+            ◀
+          </button>
+          <span className="text-lg font-semibold">
+            {year}년 {mon}월
+          </span>
+          <button onClick={() => move(1)} disabled={month >= last} aria-label="다음 달" className="px-3 text-xl disabled:opacity-20">
+            ▶
+          </button>
+        </div>
+
+        <div className="grid grid-cols-7 gap-1 text-center text-xs sm:text-sm">
+          {WEEK.map((w) => (
+            <div key={w} className="text-white/50 py-1">
+              {w}
+            </div>
+          ))}
+          {Array.from({ length: blanks }, (_, i) => (
+            <div key={`blank-${i}`} />
+          ))}
+          {Array.from({ length: days }, (_, i) => {
+            const key = `${month}-${pad(i + 1)}`;
+            const count = counts.get(key) ?? 0;
+            return (
+              <button
+                key={key}
+                onClick={() => setSelected(key)}
+                className={`h-14 rounded-lg border flex flex-col items-center justify-center ${
+                  key === selected ? 'border-white bg-white/15' : 'border-white/10 hover:bg-white/10'
+                } ${key < today ? 'opacity-50' : ''}`}
+              >
+                <span className={key === today ? 'font-bold text-orange-300' : 'text-white'}>{i + 1}</span>
+                {count > 0 && <span className="text-blue-300 text-[11px]">{count}건</span>}
+              </button>
+            );
+          })}
+        </div>
+
+        <h3 className="text-white font-semibold mt-6 mb-3">
+          {Number(selected.slice(5, 7))}월 {Number(selected.slice(8))}일 마감 {dayList.length}건
+        </h3>
+        <div className="space-y-2">
+          {dayList.map((n, i) => (
+            <div key={`${selected}-${i}`} className="p-3 bg-white/5 rounded-lg flex gap-3 text-sm">
+              <span className="text-orange-300 tabular-nums w-12 shrink-0">{n.time || '-'}</span>
+              <span className="text-white flex-1 break-words">{n.title}</span>
+              <span className="text-white/50 shrink-0">{n.site}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
