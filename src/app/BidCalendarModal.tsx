@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import notices from '../data/calendar.json';
+import appleMonthly from '../data/apple-monthly.json';
 
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+const APPLE_MAX = Math.max(1, ...appleMonthly.map((m) => m.count));
 const SITES = Array.from(new Set(notices.map((n) => n.site))).sort();
 const pad = (n: number) => String(n).padStart(2, '0');
 const keyOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -12,7 +14,9 @@ export default function BidCalendarModal({ onClose }: { onClose: () => void }) {
   const [selected, setSelected] = useState(today);
   const [site, setSite] = useState('전체');
 
-  const list = site === '전체' ? notices : notices.filter((n) => n.site === site);
+  const [appleOnly, setAppleOnly] = useState(false);
+
+  const list = notices.filter((n) => (site === '전체' || n.site === site) && (!appleOnly || 'apple' in n));
   const counts = new Map<string, number>();
   for (const n of list) counts.set(n.date, (counts.get(n.date) ?? 0) + 1);
 
@@ -55,6 +59,15 @@ export default function BidCalendarModal({ onClose }: { onClose: () => void }) {
               {value}
             </button>
           ))}
+          <button
+            onClick={() => setAppleOnly(!appleOnly)}
+            aria-pressed={appleOnly}
+            className={`px-3 py-1 rounded-full border text-sm ${
+              appleOnly ? 'bg-orange-300 text-slate-900 border-orange-300' : 'text-orange-300 border-orange-300/40 hover:bg-white/10'
+            }`}
+          >
+            🍎 애플만
+          </button>
         </div>
 
         <div className="flex justify-center items-center gap-6 mb-3 text-white">
@@ -103,8 +116,25 @@ export default function BidCalendarModal({ onClose }: { onClose: () => void }) {
           {dayList.map((n, i) => (
             <div key={`${selected}-${i}`} className="p-3 bg-white/5 rounded-lg flex gap-3 text-sm">
               <span className="text-orange-300 tabular-nums w-12 shrink-0">{n.time || '-'}</span>
-              <span className="text-white flex-1 break-words">{n.title}</span>
+              <span className="text-white flex-1 break-words">
+                {'apple' in n && <span title="애플 제품 공고">🍎 </span>}
+                {n.title}
+              </span>
               <span className="text-white/50 shrink-0">{n.site}</span>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="text-white font-semibold mt-8 mb-1">🍎 월별 애플 공고 건수</h3>
+        <p className="text-white/50 text-xs mb-3">마감월 기준 · 수집을 시작한 달부터 · 이번 달은 누적 중</p>
+        <div className="space-y-1">
+          {appleMonthly.map((m) => (
+            <div key={m.month} className="flex items-center gap-2 text-sm">
+              <span className="w-16 shrink-0 text-white/60 tabular-nums">{m.month.replace('-', '.')}</span>
+              <div className="flex-1">
+                <div className="h-3 rounded-r bg-blue-400" style={{ width: `${(m.count / APPLE_MAX) * 100}%` }} />
+              </div>
+              <span className="w-12 shrink-0 text-right text-white tabular-nums">{m.count}건</span>
             </div>
           ))}
         </div>

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = ['src/data/performance.json', 'src/data/invoices.json'];
-const CALENDAR = 'src/data/calendar.json';
+const CALENDAR = ['src/data/calendar.json', 'src/data/apple-monthly.json'];
 const MESSAGE = 'chore: 실적 자동 갱신';
 
 const run = (cmd, args) =>
@@ -46,7 +46,7 @@ try {
   } catch (error) {
     log(`캘린더 갱신 실패: ${(error.stderr || error.message).toString().trim()}`);
   }
-  const files = [...DATA, CALENDAR];
+  const files = [...DATA, ...CALENDAR];
   if (git('status', '--porcelain', '--', ...files)) git('commit', '-m', MESSAGE, '--', ...files);
   if (git('rev-list', '--count', 'origin/main..HEAD') === '0') {
     log('변경 없음');

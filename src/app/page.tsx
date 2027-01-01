@@ -6,6 +6,7 @@ import invoices from '../data/invoices.json';
 
 // 공고 데이터가 커서 캘린더를 열 때만 내려받는다.
 const BidCalendarModal = dynamic(() => import('./BidCalendarModal'), { ssr: false });
+const AppleAutomationModal = dynamic(() => import('./AppleAutomationModal'), { ssr: false });
 
 // 연도별 매출 실적(백만원). 실적 팝업과 같은 세금계산서 데이터라 함께 갱신된다.
 const actualSales = invoices.reduce<Record<string, number>>((sum, item) => {
@@ -65,6 +66,7 @@ export default function Home() {
   const [showVisionModal, setShowVisionModal] = useState(false);
   const [showPerformanceModal, setShowPerformanceModal] = useState(false);
   const [showCalendarModal, setShowCalendarModal] = useState(false);
+  const [showAppleModal, setShowAppleModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   
   // 폼 상태 관리
@@ -309,6 +311,9 @@ export default function Home() {
               </button>
               <button onClick={() => setShowCalendarModal(true)} className="px-12 py-6 border-2 border-white/30 text-white rounded-full font-bold text-xl transition-all duration-300 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm">
                 📅 입찰 캘린더
+              </button>
+              <button onClick={() => setShowAppleModal(true)} className="px-12 py-6 border-2 border-white/30 text-white rounded-full font-bold text-xl transition-all duration-300 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm">
+                🍎 애플 자동화
               </button>
             </div>
           </div>
@@ -1078,6 +1083,16 @@ export default function Home() {
 
       {/* 입찰 캘린더 모달 */}
       {showCalendarModal && <BidCalendarModal onClose={() => setShowCalendarModal(false)} />}
+
+      {showAppleModal && (
+        <AppleAutomationModal
+          onClose={() => setShowAppleModal(false)}
+          onCalendar={() => {
+            setShowAppleModal(false);
+            setShowCalendarModal(true);
+          }}
+        />
+      )}
 
       {/* 실적 모달 */}
       {showPerformanceModal && (
