@@ -11,7 +11,7 @@ const Database = createRequire(path.join(coreDir, 'package.json'))('better-sqlit
 const db = new Database(process.env.BID_DB || 'C:/BID/shared.db', { readonly: true, fileMustExist: true });
 
 const SITES = {
-  ebiz4u: '이비즈포유', g2b: '나라장터', etri: 'ETRI', etri_bid: 'ETRI', 'korea-university': '고려대학교',
+  ebiz4u: '이비즈포유', g2b: '나라장터', etri: 'ETRI(견적)', etri_bid: 'ETRI(입찰공고)', 'korea-university': '고려대학교',
   koreauniversity: '고려대학교', sookmyung: '숙명여대', hanyang: '한양대학교', hanyang_bid: '한양대학교', starbill: '스타빌',
 };
 
@@ -39,21 +39,45 @@ const from = day(-31);
 const to = day(120);
 
 const seen = new Set();
+const numbers = new Set();
 const items = [];
-for (const row of db.prepare('SELECT notice_name, deadline, site FROM bidding_notices').iterate()) {
+for (const row of db.prepare('SELECT notice_number, notice_name, deadline, site FROM bidding_notices').iterate()) {
   // 'YYYY-MM-DD HH:mm~YYYY-MM-DD HH:mm' 은 끝 시각이 마감이다.
   const end = [...String(row.deadline || '').matchAll(/(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?/g)].at(-1);
   if (!end || end[1] < from || end[1] > to || !SITES[row.site]) continue;
   // '프로그램'이 LG '그램' 키워드에 걸리지 않게 뺀다.
   const text = String(row.notice_name || '').toLowerCase().replace(/프로그램/g, ' ');
-  if (!include.some((w) => has(text, w)) || exclude.some((w) => has(text, w))) continue;
+  // ETRI 입찰공고는 용역·연구과제까지 모두 보여준다.
+  if (row.site !== 'etri_bid' && (!include.some((w) => has(text, w)) || exclude.some((w) => has(text, w)))) continue;
   const item = { date: end[1], time: end[2] || '', title: maskTitle(row.notice_name), site: SITES[row.site] };
   const key = `${item.date}|${item.title}|${item.site}`;
   if (!item.title || seen.has(key)) continue;
   seen.add(key);
+  numbers.add(row.notice_number);
   items.push(item);
 }
 db.close();
+
+// 나라장터(입찰공고): CORE 캘린더처럼 G2B_NARA 의 서류검증 통과분을 가져온다. 키워드는 다시 거르지 않는다.
+const nara = new Database(process.env.G2B_NARA_DB || path.resolve(coreDir, '../G2B_NARA/bidding.db'),
+  { readonly: true, fileMustExist: true });
+const naraRows = nara.prepare(`
+  SELECT n.notice_number, n.notice_name, COALESCE(NULLIF(n.bid_close, ''), NULLIF(n.open_date, '')) AS deadline
+    FROM notices n JOIN candidates c ON c.notice_id = n.id
+   WHERE n.site_key = 'g2b-bid' AND COALESCE(n.hidden, 0) = 0
+     AND c.doc_match_status IN ('eligible', 'partial', 'review')
+     AND (n.status IS NULL OR n.status NOT LIKE '%취소%')
+   ORDER BY CAST(COALESCE(n.notice_ord, '0') AS INTEGER) DESC
+`).all();
+for (const row of naraRows) {
+  const end = String(row.deadline || '').match(/(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?/);
+  if (numbers.has(row.notice_number)) continue;
+  numbers.add(row.notice_number); // 최신 차수만 남긴다.
+  if (!end || end[1] < from || end[1] > to) continue;
+  const title = maskTitle(row.notice_name);
+  if (title) items.push({ date: end[1], time: end[2] || '', title, site: '나라장터(입찰공고)' });
+}
+nara.close();
 if (items.length === 0) throw new Error('공개할 공고가 0건이라 저장하지 않습니다.');
 items.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 fs.writeFileSync(path.join(root, 'src/data/calendar.json'), JSON.stringify(items, null, 1) + '\n');

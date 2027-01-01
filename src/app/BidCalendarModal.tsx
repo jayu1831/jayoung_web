@@ -38,7 +38,7 @@ export default function BidCalendarModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <p className="text-white/60 text-sm mb-4">
-          자유로운영혼 입찰시스템이 여러 입찰사이트에서 수집한 IT·전산장비 공고의 마감 일정입니다. 하루 한 번 갱신되며, 정확한
+          자유로운영혼 입찰시스템이 여러 입찰사이트에서 수집한 IT·전산장비 공고와 ETRI 입찰공고의 마감 일정입니다. 하루 한 번 갱신되며, 정확한
           내용은 각 입찰사이트의 공고를 확인해 주세요.
         </p>
 
