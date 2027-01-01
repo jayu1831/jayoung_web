@@ -126,12 +126,23 @@ const ledger = db.prepare(`
    WHERE kind = 'sales' ORDER BY doc_date DESC, id DESC
 `).all();
 
+// 국세청 매출자료와 대조해 CORE 장부에 빠진 계산서(수정·면세)를 채운다.
+// count 는 국세청의 같은 날짜·금액 건수이고, 장부에 이미 있는 만큼은 더하지 않는다.
+for (const fix of readJson(path.join(root, 'src/data/invoice-fixes.json'), [])) {
+  const have = ledger.filter((row) => row.doc_date === fix.date && row.amount === fix.amount).length;
+  for (let i = have; i < fix.count; i++) {
+    ledger.push({ contract_id: 0, doc_date: fix.date, amount: fix.amount, party: fix.party, item: '' });
+  }
+}
+ledger.sort((a, b) => b.doc_date.localeCompare(a.doc_date));
+
 // 같은 분기에 같은 거래처·계약·금액으로 취소(-)된 계산서는 원본과 함께 뺀다. 합계는 달라지지 않는다.
 const quarterOf = (date) => date.slice(0, 4) + Math.ceil(Number(date.slice(5, 7)) / 3);
+const sameParty = (a, b) => a.replace(/\s/g, '') === b.replace(/\s/g, '');
 const cancelled = new Set();
 for (const minus of ledger.filter((row) => row.amount < 0)) {
   const pair = ledger.find((row) => !cancelled.has(row) && row.amount === -minus.amount &&
-    row.contract_id === minus.contract_id && row.party === minus.party &&
+    (!minus.contract_id || row.contract_id === minus.contract_id) && sameParty(row.party, minus.party) &&
     quarterOf(row.doc_date) === quarterOf(minus.doc_date));
   if (pair) cancelled.add(pair).add(minus);
 }
