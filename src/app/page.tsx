@@ -6,6 +6,7 @@ export default function Home() {
   const [showPlanModal, setShowPlanModal] = useState(false);
   const [showVisionModal, setShowVisionModal] = useState(false);
   const [showPerformanceModal, setShowPerformanceModal] = useState(false);
+  const [showContactModal, setShowContactModal] = useState(false);
   
   // 폼 상태 관리
   const [formData, setFormData] = useState({
@@ -94,6 +95,96 @@ export default function Home() {
     }
   };
 
+  const contactForm = (
+    <form onSubmit={handleSubmit} className="space-y-8">
+      <div>
+        <input 
+          type="text" 
+          name="title"
+          value={formData.title}
+          onChange={handleInputChange}
+          placeholder="제목" 
+          className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-lg"
+          required
+        />
+      </div>
+      <div>
+        <input 
+          type="text" 
+          name="name"
+          value={formData.name}
+          onChange={handleInputChange}
+          placeholder="이름/연락처" 
+          className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-lg"
+          required
+        />
+      </div>
+      <div>
+        <input 
+          type="email" 
+          name="email"
+          value={formData.email}
+          onChange={handleInputChange}
+          placeholder="이메일" 
+          className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-lg"
+          required
+        />
+      </div>
+      <div>
+        <textarea 
+          name="message"
+          value={formData.message}
+          onChange={handleInputChange}
+          placeholder="메시지" 
+          rows={8}
+          className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none text-lg"
+          required
+        ></textarea>
+      </div>
+      
+      {/* 상태 메시지 */}
+      {submitStatus === 'success' && (
+        <div className="p-4 bg-green-500/20 border border-green-400/30 rounded-2xl text-green-400 text-center">
+          ✅ 메시지가 성공적으로 전송되었습니다!
+          <br />
+          <span className="text-sm text-green-300">
+            빠른 시일 내에 답변 드리겠습니다.
+          </span>
+        </div>
+      )}
+      
+      {submitStatus === 'error' && (
+        <div className="p-4 bg-red-500/20 border border-red-400/30 rounded-2xl text-red-400 text-center">
+          ❌ 이메일 전송 중 오류가 발생했습니다.
+          <br />
+          <span className="text-sm text-red-300">
+            팝업 차단을 확인하거나, 수동으로 jin9503744@jayoung.kr로 메시지를 보내주세요.
+          </span>
+        </div>
+      )}
+      
+      <button 
+        type="submit" 
+        disabled={isSubmitting || !formData.title.trim() || !formData.name.trim() || !formData.email.trim() || !formData.message.trim()}
+        className={`w-full px-12 py-8 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-3xl font-bold text-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 ${
+          isSubmitting ? 'animate-pulse' : ''
+        }`}
+      >
+        {isSubmitting ? (
+          <span className="flex items-center justify-center">
+            <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            전송 중...
+          </span>
+        ) : (
+          '메시지 보내기'
+        )}
+      </button>
+    </form>
+  );
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
       {/* Navigation */}
@@ -149,11 +240,11 @@ export default function Home() {
               일하고 싶은 회사가 되겠습니다.
             </p>
             <div className="flex flex-col sm:flex-row gap-8 justify-center">
-              <button className="group relative px-12 py-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full font-bold text-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25">
+              <button onClick={() => setShowPerformanceModal(true)} className="group relative px-12 py-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full font-bold text-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25">
                 <span className="relative z-10">포트폴리오 보기</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </button>
-              <button className="px-12 py-6 border-2 border-white/30 text-white rounded-full font-bold text-xl transition-all duration-300 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm">
+              <button onClick={() => setShowContactModal(true)} className="px-12 py-6 border-2 border-white/30 text-white rounded-full font-bold text-xl transition-all duration-300 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm">
                 견적 문의
               </button>
             </div>
@@ -589,97 +680,30 @@ export default function Home() {
             </div>
             <div>
               <h3 className="text-4xl font-bold text-white mb-10">문의하기</h3>
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div>
-                  <input 
-                    type="text" 
-                    name="title"
-                    value={formData.title}
-                    onChange={handleInputChange}
-                    placeholder="제목" 
-                    className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-lg"
-                    required
-                  />
-                </div>
-                <div>
-                  <input 
-                    type="text" 
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    placeholder="이름/연락처" 
-                    className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-lg"
-                    required
-                  />
-                </div>
-                <div>
-                  <input 
-                    type="email" 
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    placeholder="이메일" 
-                    className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-lg"
-                    required
-                  />
-                </div>
-                <div>
-                  <textarea 
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    placeholder="메시지" 
-                    rows={8}
-                    className="w-full px-8 py-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none text-lg"
-                    required
-                  ></textarea>
-                </div>
-                
-                {/* 상태 메시지 */}
-                {submitStatus === 'success' && (
-                  <div className="p-4 bg-green-500/20 border border-green-400/30 rounded-2xl text-green-400 text-center">
-                    ✅ 메시지가 성공적으로 전송되었습니다!
-                    <br />
-                    <span className="text-sm text-green-300">
-                      빠른 시일 내에 답변 드리겠습니다.
-                    </span>
-                  </div>
-                )}
-                
-                {submitStatus === 'error' && (
-                  <div className="p-4 bg-red-500/20 border border-red-400/30 rounded-2xl text-red-400 text-center">
-                    ❌ 이메일 전송 중 오류가 발생했습니다.
-                    <br />
-                    <span className="text-sm text-red-300">
-                      팝업 차단을 확인하거나, 수동으로 jin9503744@jayoung.kr로 메시지를 보내주세요.
-                    </span>
-                  </div>
-                )}
-                
-                <button 
-                  type="submit" 
-                  disabled={isSubmitting || !formData.title.trim() || !formData.name.trim() || !formData.email.trim() || !formData.message.trim()}
-                  className={`w-full px-12 py-8 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-3xl font-bold text-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 ${
-                    isSubmitting ? 'animate-pulse' : ''
-                  }`}
-                >
-                  {isSubmitting ? (
-                    <span className="flex items-center justify-center">
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      전송 중...
-                    </span>
-                  ) : (
-                    '메시지 보내기'
-                  )}
-                </button>
-              </form>
+              {contactForm}
             </div>
           </div>
         </div>
       </section>
+
+      {/* 견적 문의 팝업 */}
+      {showContactModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-white/20">
+            <div className="flex justify-between items-center mb-8">
+              <h2 className="text-3xl font-bold text-white">문의하기</h2>
+              <button
+                onClick={() => setShowContactModal(false)}
+                aria-label="문의 창 닫기"
+                className="text-white/60 hover:text-white text-3xl transition-colors duration-300"
+              >
+                ✕
+              </button>
+            </div>
+            {contactForm}
+          </div>
+        </div>
+      )}
 
       {/* Plan Modal */}
       {showPlanModal && (
