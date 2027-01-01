@@ -131,13 +131,6 @@ const ledger = db.prepare(`
    WHERE kind = 'sales' ORDER BY doc_date DESC, id DESC
 `).all();
 
-// CORE 장부에서 다른 기관의 계약에 잘못 붙은 계산서는 연결을 끊고 거래처 기준으로 집계한다.
-// (98: 고려대 물리학과 노트북)
-const WRONG_LINKS = { 98: '노트북' };
-for (const row of ledger) {
-  if (WRONG_LINKS[row.id]) Object.assign(row, { contract_id: 0, item: row.item || WRONG_LINKS[row.id] });
-}
-
 // 국세청 매출자료와 대조해 CORE 장부에 빠진 계산서(수정·면세)를 채운다.
 // count 는 국세청의 같은 날짜·금액 건수이고, 장부에 이미 있는 만큼은 더하지 않는다.
 for (const fix of readJson(path.join(root, 'src/data/invoice-fixes.json'), [])) {
