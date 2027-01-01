@@ -1,8 +1,7 @@
-// 계약(계약일 기준)과 실적(세금계산서 작성일 기준 + 기타 매출)을 나란히 집계한다.
+// 계약(계약일 기준)과 실적(세금계산서 작성일 기준)을 나란히 집계한다. 카드 결제는 입금일 뿐 매출로 더하지 않는다.
 // 목록 데이터에서 바로 계산하므로 목록이 갱신되면 총괄표와 그래프도 함께 바뀐다.
 import contracts from '../data/performance.json';
 import invoices from '../data/invoices.json';
-import otherSales from '../data/other-sales.json';
 
 type Item = { date: string; org: string; amount: number | null };
 type Total = { count: number; amount: number };
@@ -26,30 +25,9 @@ function group(items: Item[], key: (item: Item) => string) {
   return map;
 }
 
-// 기타: 면세 계산서, 온라인 매출(신용카드·판매대행). 국세청 자료를 옮긴 값이라 자동 갱신되지 않는다.
-const others: Item[] = otherSales.map((item) => ({ ...item, org: '' }));
-
-function groupOthers(key: (date: string) => string) {
-  const map = new Map<string, Total>();
-  for (const item of otherSales) {
-    const total = map.get(key(item.date)) ?? { count: 0, amount: 0 };
-    map.set(key(item.date), { count: total.count + item.count, amount: total.amount + item.amount });
-  }
-  return map;
-}
-
 const yearOf = (date: string) => date.slice(0, 4);
-const taxByYear = group(invoices, (item) => yearOf(item.date));
-const otherByYear = groupOthers(yearOf);
-
-// 그래프의 실적은 세금계산서와 기타를 합한 값이다.
-const sales: Item[] = [...invoices, ...others];
-const byYear = [group(contracts, (item) => yearOf(item.date)), group(sales, (item) => yearOf(item.date))];
-const byQuarter = [contracts, sales].map((items) => group(items, (item) => quarterKey(item.date)));
-// 온라인 매출은 한 줄에 여러 건이 묶여 있어 건수를 따로 더한다.
-for (const [maps, key] of [[byYear, yearOf], [byQuarter, quarterKey]] as const) {
-  for (const item of otherSales) maps[1].get(key(item.date))!.count += item.count - 1;
-}
+const byYear = [group(contracts, (item) => yearOf(item.date)), group(invoices, (item) => yearOf(item.date))];
+const byQuarter = [contracts, invoices].map((items) => group(items, (item) => quarterKey(item.date)));
 
 const years = Array.from(new Set(byYear.flatMap((map) => Array.from(map.keys())))).sort();
 const quarters = Array.from(new Set(byQuarter.flatMap((map) => Array.from(map.keys())))).sort();
@@ -275,21 +253,9 @@ function Clients({ title, items, color }: { title: string; items: Item[]; color:
 }
 
 export default function PerformanceSummary() {
-  const add = (list: Total[]) =>
-    list.reduce((sum, t) => ({ count: sum.count + t.count, amount: sum.amount + t.amount }), { count: 0, amount: 0 });
   const rows = [
-    ...years.map((year) => ({
-      name: `${year}년`,
-      contract: total(byYear[0], year),
-      tax: total(taxByYear, year),
-      other: total(otherByYear, year),
-    })),
-    {
-      name: '합계',
-      contract: sums[0],
-      tax: add(Array.from(taxByYear.values())),
-      other: add(Array.from(otherByYear.values())),
-    },
+    ...years.map((year) => ({ name: `${year}년`, contract: total(byYear[0], year), sales: total(byYear[1], year) })),
+    { name: '합계', contract: sums[0], sales: sums[1] },
   ];
 
   return (
@@ -305,7 +271,7 @@ export default function PerformanceSummary() {
                 <th colSpan={2} className="py-1 px-1 sm:px-3 text-center font-semibold text-white">
                   계약
                 </th>
-                <th colSpan={4} className="py-1 px-1 sm:px-3 text-center font-semibold text-white border-l border-white/20">
+                <th colSpan={2} className="py-1 px-1 sm:px-3 text-center font-semibold text-white border-l border-white/20">
                   실적
                 </th>
               </tr>
@@ -317,9 +283,10 @@ export default function PerformanceSummary() {
                   <span className="hidden sm:inline">계약금액</span>
                 </th>
                 <th className="hidden sm:table-cell py-2 px-3 text-right font-normal border-l border-white/20">건수</th>
-                <th className="py-2 px-1 sm:px-3 text-right font-normal">세금계산서</th>
-                <th className="py-2 px-1 sm:px-3 text-right font-normal">기타</th>
-                <th className="py-2 px-1 sm:px-3 text-right font-normal">합계</th>
+                <th className="py-2 px-1 sm:px-3 text-right font-normal">
+                  <span className="sm:hidden">실적</span>
+                  <span className="hidden sm:inline">세금계산서 금액</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -331,16 +298,10 @@ export default function PerformanceSummary() {
                     <Money value={row.contract.amount} />
                   </td>
                   <td className="hidden sm:table-cell py-2 px-3 text-right border-l border-white/20">
-                    {row.tax.count + row.other.count}
+                    {row.sales.count}
                   </td>
                   <td className="py-2 px-1 sm:px-3 text-right">
-                    <Money value={row.tax.amount} />
-                  </td>
-                  <td className="py-2 px-1 sm:px-3 text-right">
-                    <Money value={row.other.amount} />
-                  </td>
-                  <td className="py-2 px-1 sm:px-3 text-right font-semibold">
-                    <Money value={row.tax.amount + row.other.amount} />
+                    <Money value={row.sales.amount} />
                   </td>
                 </tr>
               ))}
@@ -348,7 +309,7 @@ export default function PerformanceSummary() {
           </table>
         </div>
         <p className="text-white/50 text-xs mt-2">
-          계약은 계약일자 기준, 실적은 국세청 매출자료 기준(부가세 포함)입니다. 기타는 면세 계산서와 온라인 매출(신용카드·판매대행, 현금영수증 제외)입니다.
+          계약은 계약일자 기준, 실적은 세금계산서 작성일 기준(부가세 포함)입니다.
         </p>
       </div>
 
@@ -356,7 +317,7 @@ export default function PerformanceSummary() {
         title="제조사별 납품 실적"
         head="제조사"
         rows={makerRows()}
-        note="세금계산서 기준(부가세 포함)입니다. 여러 제조사가 섞인 납품은 품목 금액 비율로 나누었고, 기타 매출은 제외했습니다. 기타·미분류는 공사·용역·데이터·가구와 제조사를 확인할 수 없는 품목입니다."
+        note="세금계산서 기준(부가세 포함)입니다. 여러 제조사가 섞인 납품은 품목 금액 비율로 나누었습니다. 기타·미분류는 공사·용역·데이터·가구와 제조사를 확인할 수 없는 품목입니다."
       />
       <Matrix
         title="입찰사이트별 계약"
