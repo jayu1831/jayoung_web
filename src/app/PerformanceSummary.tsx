@@ -1,7 +1,8 @@
-// 계약(계약일 기준)과 실적(세금계산서 작성일 기준)을 나란히 집계한다.
+// 계약(계약일 기준)과 실적(세금계산서 작성일 기준 + 기타 매출)을 나란히 집계한다.
 // 목록 데이터에서 바로 계산하므로 목록이 갱신되면 총괄표와 그래프도 함께 바뀐다.
 import contracts from '../data/performance.json';
 import invoices from '../data/invoices.json';
+import otherSales from '../data/other-sales.json';
 
 type Item = { date: string; org: string; amount: number | null };
 type Total = { count: number; amount: number };
@@ -25,9 +26,30 @@ function group(items: Item[], key: (item: Item) => string) {
   return map;
 }
 
-const sources: Item[][] = [contracts, invoices];
-const byYear = sources.map((items) => group(items, (item) => item.date.slice(0, 4)));
-const byQuarter = sources.map((items) => group(items, (item) => quarterKey(item.date)));
+// 기타: 면세 계산서, 온라인 매출(신용카드·판매대행). 국세청 자료를 옮긴 값이라 자동 갱신되지 않는다.
+const others: Item[] = otherSales.map((item) => ({ ...item, org: '' }));
+
+function groupOthers(key: (date: string) => string) {
+  const map = new Map<string, Total>();
+  for (const item of otherSales) {
+    const total = map.get(key(item.date)) ?? { count: 0, amount: 0 };
+    map.set(key(item.date), { count: total.count + item.count, amount: total.amount + item.amount });
+  }
+  return map;
+}
+
+const yearOf = (date: string) => date.slice(0, 4);
+const taxByYear = group(invoices, (item) => yearOf(item.date));
+const otherByYear = groupOthers(yearOf);
+
+// 그래프의 실적은 세금계산서와 기타를 합한 값이다.
+const sales: Item[] = [...invoices, ...others];
+const byYear = [group(contracts, (item) => yearOf(item.date)), group(sales, (item) => yearOf(item.date))];
+const byQuarter = [contracts, sales].map((items) => group(items, (item) => quarterKey(item.date)));
+// 온라인 매출은 한 줄에 여러 건이 묶여 있어 건수를 따로 더한다.
+for (const [maps, key] of [[byYear, yearOf], [byQuarter, quarterKey]] as const) {
+  for (const item of otherSales) maps[1].get(key(item.date))!.count += item.count - 1;
+}
 
 const years = Array.from(new Set(byYear.flatMap((map) => Array.from(map.keys())))).sort();
 const quarters = Array.from(new Set(byQuarter.flatMap((map) => Array.from(map.keys())))).sort();
@@ -61,7 +83,7 @@ const topClients = (items: Item[], year: string) =>
 function Money({ value }: { value: number }) {
   return (
     <>
-      <span className="sm:hidden">{eok(value)}억</span>
+      <span className="sm:hidden">{(value / 1e8).toFixed(2)}억</span>
       <span className="hidden sm:inline">{won(value)}</span>
     </>
   );
@@ -142,50 +164,80 @@ function Clients({ title, items, color }: { title: string; items: Item[]; color:
 }
 
 export default function PerformanceSummary() {
+  const add = (list: Total[]) =>
+    list.reduce((sum, t) => ({ count: sum.count + t.count, amount: sum.amount + t.amount }), { count: 0, amount: 0 });
   const rows = [
-    ...years.map((year) => ({ name: `${year}년`, totals: byYear.map((map) => total(map, year)) })),
-    { name: '합계', totals: sums },
+    ...years.map((year) => ({
+      name: `${year}년`,
+      contract: total(byYear[0], year),
+      tax: total(taxByYear, year),
+      other: total(otherByYear, year),
+    })),
+    {
+      name: '합계',
+      contract: sums[0],
+      tax: add(Array.from(taxByYear.values())),
+      other: add(Array.from(otherByYear.values())),
+    },
   ];
 
   return (
     <div className="space-y-6">
       <div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm tabular-nums whitespace-nowrap">
+          <table className="w-full text-xs sm:text-sm tabular-nums whitespace-nowrap">
             <thead className="text-white/60">
-              <tr>
-                <th rowSpan={2} className="py-2 pr-3 text-left font-normal border-b border-white/20">
+              <tr className="hidden sm:table-row">
+                <th rowSpan={2} className="py-2 pr-2 text-left font-normal border-b border-white/20">
                   연도
                 </th>
                 <th colSpan={2} className="py-1 px-1 sm:px-3 text-center font-semibold text-white">
                   계약
                 </th>
-                <th colSpan={2} className="py-1 px-1 sm:px-3 text-center font-semibold text-white border-l border-white/20">
+                <th colSpan={4} className="py-1 px-1 sm:px-3 text-center font-semibold text-white border-l border-white/20">
                   실적
                 </th>
               </tr>
               <tr className="border-b border-white/20">
-                <th className="py-2 px-1 sm:px-3 text-right font-normal">건수</th>
-                <th className="py-2 px-1 sm:px-3 text-right font-normal">계약금액</th>
-                <th className="py-2 px-1 sm:px-3 text-right font-normal border-l border-white/20">건수</th>
-                <th className="py-2 px-1 sm:px-3 text-right font-normal">발행금액</th>
+                <th className="sm:hidden py-2 pr-2 text-left font-normal">연도</th>
+                <th className="hidden sm:table-cell py-2 px-3 text-right font-normal">건수</th>
+                <th className="py-2 px-1 sm:px-3 text-right font-normal">
+                  <span className="sm:hidden">계약</span>
+                  <span className="hidden sm:inline">계약금액</span>
+                </th>
+                <th className="hidden sm:table-cell py-2 px-3 text-right font-normal border-l border-white/20">건수</th>
+                <th className="py-2 px-1 sm:px-3 text-right font-normal">세금계산서</th>
+                <th className="py-2 px-1 sm:px-3 text-right font-normal">기타</th>
+                <th className="py-2 px-1 sm:px-3 text-right font-normal">합계</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.name} className="text-white border-b border-white/10 last:font-bold">
-                  <td className="py-2 pr-3">{row.name}</td>
-                  <td className="py-2 px-1 sm:px-3 text-right">{row.totals[0].count}</td>
-                  <td className="py-2 px-1 sm:px-3 text-right"><Money value={row.totals[0].amount} /></td>
-                  <td className="py-2 px-1 sm:px-3 text-right border-l border-white/20">{row.totals[1].count}</td>
-                  <td className="py-2 px-1 sm:px-3 text-right"><Money value={row.totals[1].amount} /></td>
+                  <td className="py-2 pr-2">{row.name}</td>
+                  <td className="hidden sm:table-cell py-2 px-3 text-right">{row.contract.count}</td>
+                  <td className="py-2 px-1 sm:px-3 text-right">
+                    <Money value={row.contract.amount} />
+                  </td>
+                  <td className="hidden sm:table-cell py-2 px-3 text-right border-l border-white/20">
+                    {row.tax.count + row.other.count}
+                  </td>
+                  <td className="py-2 px-1 sm:px-3 text-right">
+                    <Money value={row.tax.amount} />
+                  </td>
+                  <td className="py-2 px-1 sm:px-3 text-right">
+                    <Money value={row.other.amount} />
+                  </td>
+                  <td className="py-2 px-1 sm:px-3 text-right font-semibold">
+                    <Money value={row.tax.amount + row.other.amount} />
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="text-white/50 text-xs mt-2">
-          계약은 계약일자 기준, 실적은 매출 세금계산서 작성일 기준(부가세 포함)입니다.
+          계약은 계약일자 기준, 실적은 국세청 매출자료 기준(부가세 포함)입니다. 기타는 면세 계산서와 온라인 매출(신용카드·판매대행, 현금영수증 제외)입니다.
         </p>
       </div>
 
@@ -200,7 +252,7 @@ export default function PerformanceSummary() {
       />
 
       <Clients title="계약 발주처 상위 5곳" items={contracts} color={SERIES[0].color} />
-      <Clients title="실적 거래처 상위 5곳" items={invoices} color={SERIES[1].color} />
+      <Clients title="세금계산서 거래처 상위 5곳" items={invoices} color={SERIES[1].color} />
     </div>
   );
 }
