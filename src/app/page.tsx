@@ -15,9 +15,84 @@ const actualSales = invoices.reduce<Record<string, number>>((sum, item) => {
   return sum;
 }, {});
 
+// 국세청 표준재무제표(부가세 제외, 원). 비용 = 매출원가 + 판매비와관리비 + 영업외비용. 새 결산이 나오면 추가한다.
+const financials: Record<string, { cost: number; revenue: number; netIncome: number }> = {
+  '2024': { cost: 81264780 + 118833838 + 14256328, revenue: 142236093, netIncome: -66346399 },
+  '2025': { cost: 532960343 + 244429577 + 11789873, revenue: 787384489, netIncome: 1082095 },
+};
+
 type Plan = { year: string; sales: number; cost: number; profit: number };
 
+function ClosedPlanTable({ rows }: { rows: Plan[] }) {
+  const won = (value: number) => Math.round(value).toLocaleString('ko-KR');
+  const tone = (good: boolean) => (good ? 'font-bold text-green-400' : 'font-bold text-red-400');
+  const lines: { label: string; cell: (row: Plan) => { text: string; className?: string } }[] = [
+    { label: '매출 계획', cell: (row) => ({ text: won(row.sales) }) },
+    {
+      label: '매출 실적',
+      cell: (row) => ({ text: actualSales[row.year] === undefined ? '-' : won(actualSales[row.year]), className: 'font-bold text-white' }),
+    },
+    {
+      label: '달성률',
+      cell: (row) => {
+        const actual = actualSales[row.year];
+        if (actual === undefined) return { text: '-' };
+        const rate = (actual / row.sales) * 100;
+        return { text: `${Math.round(rate)}%`, className: rate >= 100 ? 'font-bold text-green-400' : 'font-bold text-orange-300' };
+      },
+    },
+    { label: '비용 계획', cell: (row) => ({ text: won(row.cost) }) },
+    {
+      label: '비용 실적',
+      cell: (row) => ({ text: financials[row.year] ? won(financials[row.year].cost / 1e6) : '-', className: 'font-bold text-white' }),
+    },
+    { label: '이익률 계획', cell: (row) => ({ text: `${row.profit}%`, className: 'text-red-400' }) },
+    {
+      label: '이익률 실적',
+      cell: (row) => {
+        const closed = financials[row.year];
+        if (!closed) return { text: '-' };
+        const margin = (closed.netIncome / closed.revenue) * 100;
+        return { text: `${margin.toFixed(1)}%`, className: tone(margin >= 0) };
+      },
+    },
+  ];
+  return (
+    <>
+      <table className="w-full text-white/80 text-xs sm:text-sm tabular-nums whitespace-nowrap">
+        <thead>
+          <tr className="border-b border-white/20">
+            <th className="text-left px-1 py-2 sm:p-2">항목</th>
+            {rows.map((row) => (
+              <th key={row.year} className="text-right px-1 py-2 sm:p-2 text-green-400">{row.year}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lines.map((line) => (
+            <tr key={line.label} className="border-b border-white/10">
+              <th className="text-left font-normal px-1 py-2 sm:p-2">{line.label}</th>
+              {rows.map((row) => {
+                const { text, className = '' } = line.cell(row);
+                return (
+                  <td key={row.year} className={`px-1 py-2 sm:p-2 text-right ${className}`}>{text}</td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-white/50 text-xs mt-2">
+        단위: 백만원. 매출 실적은 세금계산서 작성일 기준(부가세 포함)입니다. 비용·이익률 실적은 국세청 표준재무제표
+        기준(부가세 제외, 이익률 = 당기순이익 ÷ 매출액)이며, 2026년은 결산 전입니다.
+      </p>
+    </>
+  );
+}
+
 function PlanTable({ rows, profitLabel, profitClass }: { rows: Plan[]; profitLabel: string; profitClass: string }) {
+  // 결산 자료가 있는 표는 연도를 가로로 놓아 좁은 화면에도 모두 보이게 한다.
+  if (rows.some((row) => financials[row.year])) return <ClosedPlanTable rows={rows} />;
   return (
     <>
       <div className="overflow-x-auto">
