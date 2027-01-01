@@ -1,4 +1,5 @@
-// CORE 계약 DB(읽기 전용) → src/data/performance.json
+// CORE DB(읽기 전용) → src/data/performance.json(계약, 계약일 기준)
+//                     src/data/invoices.json(실적, 세금계산서 작성일 기준)
 // 실행: npm run sync:performance
 // 공개 항목: 연월·프로젝트명·대표품명·발주처·계약금액. 담당자·실수요자는 읽지 않는다.
 import fs from 'node:fs';
@@ -33,6 +34,10 @@ function cleanTitle(raw) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+// 발주처·거래처가 개인 이름(성+두 글자)이면 가린다.
+const maskPerson = (org) =>
+  /^[김이박최정강조윤장임한오서신권황안송류유전홍][가-힣]{2}$/.test(org) && !/[청원단소회대]$/.test(org) ? '***' : org;
 
 // 사람 이름이 남았을 수 있는 제목은 자동 공개하지 않는다.
 const ITEM_WORDS = /\((노트북|모니터|컴퓨터|프린터|맥미니|아이맥|태블릿|재공고)\)/g;
@@ -108,15 +113,44 @@ for (const row of rows) {
   const key = [date, org, title, amount].join('|').replace(/\s/g, '');
   if (seen.has(key)) continue;
   seen.add(key);
-  items.push({ date, title, product: override?.product ?? mainItem(row), org, amount });
+  items.push({ date, title, product: override?.product ?? mainItem(row), org: maskPerson(org), amount });
 }
 
 // DB 경로가 틀리거나 비어 있을 때 기존 실적이 통째로 지워지지 않게 막는다.
 if (items.length === 0) throw new Error('공개할 실적이 0건이라 저장하지 않습니다.');
 
-db.close();
+// ── 실적: 매출 세금계산서 ──────────────────────────────
+const contractById = db.prepare('SELECT id, notice_number, notice_name, org_name, statement, itemization FROM contracts WHERE id = ?');
+const ledger = db.prepare(`
+  SELECT contract_id, doc_date, amount, party, item FROM doc_ledger
+   WHERE kind = 'sales' ORDER BY doc_date DESC, id DESC
+`).all();
 
+// 같은 분기에 같은 거래처·계약·금액으로 취소(-)된 계산서는 원본과 함께 뺀다. 합계는 달라지지 않는다.
+const quarterOf = (date) => date.slice(0, 4) + Math.ceil(Number(date.slice(5, 7)) / 3);
+const cancelled = new Set();
+for (const minus of ledger.filter((row) => row.amount < 0)) {
+  const pair = ledger.find((row) => !cancelled.has(row) && row.amount === -minus.amount &&
+    row.contract_id === minus.contract_id && row.party === minus.party &&
+    quarterOf(row.doc_date) === quarterOf(minus.doc_date));
+  if (pair) cancelled.add(pair).add(minus);
+}
+
+const invoices = ledger.filter((row) => !cancelled.has(row)).map((row) => {
+  const contract = row.contract_id ? contractById.get(row.contract_id) : undefined;
+  const override = (contract && overrides[contract.id]) || undefined;
+  const org = (override?.org || contract?.org_name || row.party).replace('ETRI(견적요청)', '한국전자통신연구원').trim();
+  let title = override?.title ?? cleanTitle(contract?.notice_name || '');
+  if (!override && needsReview(title, org)) title = '';
+  const rawItem = String(row.item || '').replace(/\s+/g, ' ').trim();
+  const product = /교수|010-\d{3,4}/.test(rawItem) ? '' : shorten(rawItem) || (contract ? mainItem(contract) : '');
+  return { date: row.doc_date.slice(0, 7), title: title || product || '납품', product, org: maskPerson(org), amount: row.amount };
+});
+db.close();
+if (invoices.length === 0) throw new Error('세금계산서가 0건이라 저장하지 않습니다.');
+
+fs.writeFileSync(path.join(root, 'src/data/invoices.json'), JSON.stringify(invoices, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'src/data/performance.json'), JSON.stringify(items, null, 2) + '\n');
 // 보류 목록에는 원문 사업명이 있으므로 git 에 올리지 않는다.
 fs.writeFileSync(path.join(root, 'performance.held.json'), JSON.stringify(held, null, 2) + '\n');
-console.log(`공개 ${items.length}건 / 보류 ${held.length}건 (performance.held.json)`);
+console.log(`세금계산서 ${invoices.length}건, 계약 ${items.length}건 / 보류 ${held.length}건 (performance.held.json)`);

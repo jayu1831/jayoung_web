@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import items from '../data/performance.json';
+import contracts from '../data/performance.json';
 import PerformanceSummary from './PerformanceSummary';
 
-const years = Array.from(new Set(items.map((item) => item.date.slice(0, 4))));
+const years = Array.from(new Set(contracts.map((item) => item.date.slice(0, 4))));
 
 export default function PerformanceModal({ onClose }: { onClose: () => void }) {
   const [year, setYear] = useState('총괄');
-  const list = items.filter((item) => item.date.startsWith(year));
+  const list = contracts.filter((item) => item.date.startsWith(year));
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -35,7 +35,7 @@ export default function PerformanceModal({ onClose }: { onClose: () => void }) {
                   : 'text-white/70 border-white/20 hover:text-white'
               }`}
             >
-              {value === '총괄' ? value : `${value}년`}
+              {value === '총괄' ? value : `${value}년(계약)`}
             </button>
           ))}
         </div>
@@ -43,7 +43,7 @@ export default function PerformanceModal({ onClose }: { onClose: () => void }) {
           <PerformanceSummary />
         ) : (
           <>
-            <p className="text-white/60 mb-4">{year}년 실적 {list.length}건</p>
+            <p className="text-white/60 mb-4">{year}년 계약 {list.length}건 · 계약일자 기준</p>
 
             <div className="grid lg:grid-cols-2 gap-4">
               {list.map((item, index) => (
@@ -53,7 +53,7 @@ export default function PerformanceModal({ onClose }: { onClose: () => void }) {
                   {item.product && <div className="text-white/70 text-sm mt-1">대표품명: {item.product}</div>}
                   <div className="flex justify-between gap-4 mt-2 text-sm">
                     <span className="text-white/60">{item.org}</span>
-                    {item.amount && (
+                    {!!item.amount && (
                       <span className="text-orange-300 font-semibold whitespace-nowrap">
                         {item.amount.toLocaleString('ko-KR')}원
                       </span>

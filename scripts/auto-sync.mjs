@@ -1,4 +1,4 @@
-// 매일 실행: 실적을 다시 만들고, 바뀌었을 때만 performance.json 하나를 커밋·push 한다.
+// 매일 실행: 실적을 다시 만들고, 바뀌었을 때만 실적 데이터 파일만 커밋·push 한다.
 // 기록: logs/auto-sync.log
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = 'src/data/performance.json';
+const DATA = ['src/data/performance.json', 'src/data/invoices.json'];
 const MESSAGE = 'chore: 실적 자동 갱신';
 
 const run = (cmd, args) =>
@@ -30,21 +30,21 @@ try {
   if (pending.some((subject) => subject !== MESSAGE)) throw new Error('push 안 된 커밋이 있어서 중단');
   if (git('rev-list', '--count', 'HEAD..origin/main') !== '0') git('pull', '--rebase', '--autostash', 'origin', 'main');
 
-  const before = JSON.parse(git('show', `HEAD:${DATA}`)).length;
+  const before = DATA.map((file) => JSON.parse(git('show', `HEAD:${file}`)).length);
   log(run(process.execPath, ['scripts/sync-performance.mjs']));
-  const after = JSON.parse(fs.readFileSync(path.join(root, DATA), 'utf8')).length;
+  const after = DATA.map((file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')).length);
   // DB 이상으로 실적이 크게 줄면 공개하지 않는다.
-  if (after < before * 0.9) {
-    git('checkout', '--', DATA);
-    throw new Error(`실적이 ${before}건 → ${after}건으로 줄어서 중단`);
+  if (after.some((count, i) => count < before[i] * 0.9)) {
+    git('checkout', '--', ...DATA);
+    throw new Error(`건수가 ${before} → ${after} 로 줄어서 중단`);
   }
 
-  if (git('status', '--porcelain', '--', DATA)) git('commit', '-m', MESSAGE, '--', DATA);
+  if (git('status', '--porcelain', '--', ...DATA)) git('commit', '-m', MESSAGE, '--', ...DATA);
   if (git('rev-list', '--count', 'origin/main..HEAD') === '0') {
     log('변경 없음');
   } else {
     git('push', 'origin', 'main');
-    log(`push 완료 (${after}건)`);
+    log(`push 완료 (계약 ${after[0]}건, 세금계산서 ${after[1]}건)`);
   }
 } catch (error) {
   log(`실패: ${(error.stderr || error.message).toString().trim()}`);
