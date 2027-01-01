@@ -99,7 +99,10 @@ function shorten(name) {
 
 const items = [];
 const held = [];
-const seen = new Set();
+const seen = new Map();
+const groups = [];
+const billedIds = new Set(db.prepare("SELECT DISTINCT contract_id FROM doc_ledger WHERE kind = 'sales' AND amount > 0").all()
+  .map((row) => row.contract_id));
 
 for (const row of rows) {
   const override = overrides[row.id];
@@ -116,9 +119,19 @@ for (const row of rows) {
   const date = row.contract_date.slice(0, 7);
   const amount = row.contract_amount > 0 ? row.contract_amount : null;
   const key = [date, org, title, amount].join('|').replace(/\s/g, '');
-  if (seen.has(key)) continue;
-  seen.add(key);
-  items.push({ date, title, product: override?.product ?? mainItem(row), org: displayOrg(org), amount, site: row.site || '' });
+  // 두 줄 모두 계산서가 있으면 별개의 분할 계약이다.
+  const billed = billedIds.has(row.id);
+  const same = seen.get(key);
+  if (same && !(billed && same.billed)) {
+    same.ids.push(row.id);
+    same.billed ||= billed;
+    continue;
+  }
+  const item = { date, title, product: override?.product ?? mainItem(row), org: displayOrg(org), amount, site: row.site || '' };
+  const group = { item, ids: [row.id], billed };
+  seen.set(key, group);
+  groups.push(group);
+  items.push(item);
 }
 
 // DB 경로가 틀리거나 비어 있을 때 기존 실적이 통째로 지워지지 않게 막는다.
@@ -192,6 +205,25 @@ const invoices = ledger.filter((row) => !cancelled.has(row)).map((row) => {
   const shares = source ? sharesOf(source, contractById.get(source.contract_id)) : sharesOf(row, contract);
   return { date: row.doc_date.slice(0, 7), title: title || product || '납품', product, org: displayOrg(org), amount: row.amount, makers: splitAmount(row.amount, shares) };
 });
+// ── 계약 − 실적 = 수주잔액이 되도록, 계약으로 잡히지 않은 매출을 계약에 더한다 ──
+const billedSum = new Map();
+for (const row of ledger.filter((entry) => !cancelled.has(entry))) {
+  billedSum.set(row.contract_id || 0, (billedSum.get(row.contract_id || 0) || 0) + row.amount);
+}
+const listed = new Set();
+for (const { item, ids } of groups) {
+  ids.forEach((id) => listed.add(id));
+  // 계약금액보다 많이 발행한 계약(증액 등)은 발행액을 계약금액으로 본다.
+  const total = ids.reduce((sum, id) => sum + (billedSum.get(id) || 0), 0);
+  if (total > (item.amount || 0)) item.amount = total;
+}
+// 계약서 없이 발행한 계산서(온라인 주문 등)
+ledger.filter((row) => !cancelled.has(row)).forEach((row, i) => {
+  if (listed.has(row.contract_id)) return;
+  const { date, title, product, org, amount } = invoices[i];
+  items.push({ date, title, product, org, amount, site: 'online' });
+});
+items.sort((a, b) => b.date.localeCompare(a.date));
 db.close();
 const unknown = invoices.reduce((sum, row) => sum + (row.makers[OTHER] || 0), 0);
 if (invoices.length === 0) throw new Error('세금계산서가 0건이라 저장하지 않습니다.');

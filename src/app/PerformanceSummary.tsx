@@ -166,6 +166,7 @@ const SITE_NAMES: Record<string, string> = {
   'korea-university': '고려대학교',
   sookmyung: '숙명여대',
   manual: '직접 등록',
+  online: '온라인·기타',
 };
 const siteRows = (): Row[] => {
   const maps = years.map((year) =>
@@ -310,7 +311,12 @@ export default function PerformanceSummary() {
           </table>
         </div>
         <p className="text-white/50 text-xs mt-2">
-          계약은 계약일자 기준, 실적은 세금계산서 작성일 기준(부가세 포함)입니다.
+          계약은 계약일자 기준, 실적은 세금계산서 작성일 기준(부가세 포함)입니다. 계약서 없이 발행한 온라인 주문 등은 계약에
+          &lsquo;온라인·기타&rsquo;로 더했습니다.
+        </p>
+        <p className="mt-3 p-3 rounded-xl bg-white/5 border border-white/10 flex flex-wrap justify-between gap-2 text-white">
+          <span className="font-semibold">수주잔액 (계약 − 실적)</span>
+          <span className="font-bold tabular-nums">{won(sums[0].amount - sums[1].amount)}</span>
         </p>
       </div>
 
@@ -324,7 +330,7 @@ export default function PerformanceSummary() {
         title="입찰사이트별 계약"
         head="입찰사이트"
         rows={siteRows()}
-        note="계약일자 기준 계약금액(부가세 포함)과 건수입니다."
+        note="계약일자 기준 계약금액(부가세 포함)과 건수입니다. 온라인·기타는 계약서 없이 발행한 세금계산서 금액입니다."
       />
 
       <div className="grid md:grid-cols-2 gap-4">

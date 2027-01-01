@@ -561,6 +561,14 @@
   },
   {
     "date": "2026-10",
+    "title": "2026년도 노트북 공동구매 9월",
+    "product": "노트북컴퓨터 844 (GIGABYTE AORUS MASTER 18 BZHC6) 외 5건",
+    "org": "한국철도기술연구원",
+    "amount": 3700400,
+    "site": "g2b"
+  },
+  {
+    "date": "2026-10",
     "title": "AI-RAN 단말 모뎀 물리채널 개발 소형 플랫폼(미니 PC, 2TB)",
     "product": "AI-RAN 단말 모뎀 물리채널 개발 소형 플랫폼(미니 PC, 2TB), Dell Pro Max with G…",
     "org": "한국전자통신연구원",
@@ -734,6 +742,22 @@
     "org": "울산대학교 산학협력단",
     "amount": 17873900,
     "site": "ebiz4u"
+  },
+  {
+    "date": "2026-09",
+    "title": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
+    "product": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
+    "org": "숭실대학교산학협력단",
+    "amount": 9098210,
+    "site": "online"
+  },
+  {
+    "date": "2026-09",
+    "title": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
+    "product": "MacBook Pro 16 M5 Max 128GB 2TB AppleCare+ 외 1건",
+    "org": "숭실대학교산학협력단",
+    "amount": 4732200,
+    "site": "online"
   },
   {
     "date": "2026-08",
@@ -1080,6 +1104,14 @@
     "site": "ebiz4u"
   },
   {
+    "date": "2026-06",
+    "title": "납품",
+    "product": "",
+    "org": "숭실대학교산학협력단",
+    "amount": 3223000,
+    "site": "online"
+  },
+  {
     "date": "2026-05",
     "title": "맥북 에어",
     "product": "",
@@ -1328,6 +1360,22 @@
     "site": "ebiz4u"
   },
   {
+    "date": "2026-02",
+    "title": "납품",
+    "product": "",
+    "org": "(주)인퍼스",
+    "amount": 771000,
+    "site": "online"
+  },
+  {
+    "date": "2026-02",
+    "title": "납품",
+    "product": "",
+    "org": "주식회사 위노스",
+    "amount": 840000,
+    "site": "online"
+  },
+  {
     "date": "2026-01",
     "title": "연구용 물품구매(아이맥) *** 교수",
     "product": "LG그램 라이젠 AI 5 435 512GB 16GB WIN11,16Z95U-GS5WK",
@@ -1356,7 +1404,7 @@
     "title": "명지대학교 M스타트업지원센터 실습용 조립컴퓨터 및 모니터 구입 계약",
     "product": "",
     "org": "명지대학교",
-    "amount": 82410000,
+    "amount": 85490000,
     "site": "g2b_nara"
   },
   {
@@ -1980,7 +2028,7 @@
     "title": "***교수 노트북PC(MAC)(1)",
     "product": "",
     "org": "이화여자대학교",
-    "amount": 1833700,
+    "amount": 3857700,
     "site": "ebiz4u"
   },
   {
@@ -2172,7 +2220,7 @@
     "title": "2024년 정보통신대학 실험실습기자재(데이터수집보드) 구매",
     "product": "",
     "org": "서울과학기술대학교",
-    "amount": 29784348,
+    "amount": 30130000,
     "site": "g2b_nara"
   },
   {
@@ -2188,7 +2236,7 @@
     "title": "2024년 육군 노트북 조달_육군군수사령부",
     "product": "",
     "org": "조달청",
-    "amount": 76875000,
+    "amount": 76875002,
     "site": "g2b_nara"
   },
   {
