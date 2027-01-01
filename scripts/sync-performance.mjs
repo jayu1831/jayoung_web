@@ -132,8 +132,8 @@ const ledger = db.prepare(`
 `).all();
 
 // CORE 장부에서 다른 기관의 계약에 잘못 붙은 계산서는 연결을 끊고 거래처 기준으로 집계한다.
-// (98: 고려대 물리학과 노트북, 66: 고려대 식품공학과 노트북)
-const WRONG_LINKS = { 98: '노트북', 66: '노트북' };
+// (98: 고려대 물리학과 노트북)
+const WRONG_LINKS = { 98: '노트북' };
 for (const row of ledger) {
   if (WRONG_LINKS[row.id]) Object.assign(row, { contract_id: 0, item: row.item || WRONG_LINKS[row.id] });
 }
