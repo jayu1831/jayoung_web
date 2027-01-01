@@ -254,6 +254,9 @@ function Clients({ title, items, color }: { title: string; items: Item[]; color:
   );
 }
 
+// 온라인·면세 매출은 결제가 끝난 건이라 수주잔액에서 뺀다.
+const settled = contracts.reduce((sum, item) => sum + ((item as { settled?: boolean }).settled ? (item.amount ?? 0) : 0), 0);
+
 export default function PerformanceSummary() {
   const rows = [
     ...years.map((year) => ({ name: `${year}년`, contract: total(byYear[0], year), sales: total(byYear[1], year) })),
@@ -311,12 +314,12 @@ export default function PerformanceSummary() {
           </table>
         </div>
         <p className="text-white/50 text-xs mt-2">
-          계약은 계약일자 기준, 실적은 세금계산서 작성일 기준(부가세 포함)입니다. 계약서 없이 발행한 온라인 주문 등은 계약에
-          &lsquo;온라인·기타&rsquo;로 더했습니다.
+          계약은 계약일자 기준, 실적은 세금계산서 작성일 기준(부가세 포함)입니다. 온라인 매출·면세 계산서와 계약서 없이 발행한 건은
+          계약에 &lsquo;온라인·기타&rsquo;로 더했습니다.
         </p>
         <p className="mt-3 p-3 rounded-xl bg-white/5 border border-white/10 flex flex-wrap justify-between gap-2 text-white">
-          <span className="font-semibold">수주잔액 (계약 − 실적)</span>
-          <span className="font-bold tabular-nums">{won(sums[0].amount - sums[1].amount)}</span>
+          <span className="font-semibold">수주잔액 (계약 − 온라인·면세 {won(settled)} − 실적)</span>
+          <span className="font-bold tabular-nums">{won(sums[0].amount - settled - sums[1].amount)}</span>
         </p>
       </div>
 
@@ -330,7 +333,7 @@ export default function PerformanceSummary() {
         title="입찰사이트별 계약"
         head="입찰사이트"
         rows={siteRows()}
-        note="계약일자 기준 계약금액(부가세 포함)과 건수입니다. 온라인·기타는 계약서 없이 발행한 세금계산서 금액입니다."
+        note="계약일자 기준 계약금액(부가세 포함)과 건수입니다. 온라인·기타는 온라인 매출, 면세 계산서, 계약서 없이 발행한 세금계산서 금액입니다."
       />
 
       <div className="grid md:grid-cols-2 gap-4">

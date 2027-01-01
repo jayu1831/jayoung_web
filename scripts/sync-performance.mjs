@@ -223,6 +223,11 @@ ledger.filter((row) => !cancelled.has(row)).forEach((row, i) => {
   const { date, title, product, org, amount } = invoices[i];
   items.push({ date, title, product, org, amount, site: 'online' });
 });
+// 세금계산서가 없는 온라인 매출과 면세 계산서(국세청 자료, 수동 갱신). 계약에만 더한다.
+// 세금계산서로 이미 잡힌 카드 결제는 online-sales.json 에 넣지 않는다.
+for (const sale of readJson(path.join(root, 'src/data/online-sales.json'), [])) {
+  items.push({ date: sale.date, title: sale.title, product: '', org: '온라인·기타', amount: sale.amount, site: 'online', settled: true });
+}
 items.sort((a, b) => b.date.localeCompare(a.date));
 db.close();
 const unknown = invoices.reduce((sum, row) => sum + (row.makers[OTHER] || 0), 0);

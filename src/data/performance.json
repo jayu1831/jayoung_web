@@ -1160,6 +1160,15 @@
     "site": "g2b"
   },
   {
+    "date": "2026-05",
+    "title": "온라인 판매대행 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 3400000,
+    "site": "online",
+    "settled": true
+  },
+  {
     "date": "2026-04",
     "title": "정보자원(모니터)",
     "product": "",
@@ -1206,6 +1215,15 @@
     "org": "성균관대학교",
     "amount": 1026300,
     "site": "ebiz4u"
+  },
+  {
+    "date": "2026-04",
+    "title": "온라인 신용카드 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 134970,
+    "site": "online",
+    "settled": true
   },
   {
     "date": "2026-03",
@@ -1440,6 +1458,15 @@
     "site": "manual"
   },
   {
+    "date": "2026-01",
+    "title": "온라인 판매대행 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 295000,
+    "site": "online",
+    "settled": true
+  },
+  {
     "date": "2025-12",
     "title": "기초과학융합연구소 ***(***) LG노트북",
     "product": "",
@@ -1614,6 +1641,24 @@
     "org": "한국철도기술연구원",
     "amount": 2464000,
     "site": "g2b"
+  },
+  {
+    "date": "2025-11",
+    "title": "온라인 판매대행 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 295000,
+    "site": "online",
+    "settled": true
+  },
+  {
+    "date": "2025-11",
+    "title": "면세 계산서 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 2336400,
+    "site": "online",
+    "settled": true
   },
   {
     "date": "2025-10",
@@ -1800,6 +1845,15 @@
     "site": "g2b"
   },
   {
+    "date": "2025-09",
+    "title": "온라인 판매대행 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 1035000,
+    "site": "online",
+    "settled": true
+  },
+  {
     "date": "2025-08",
     "title": "재직 교원 *** 맥북에어 구매",
     "product": "",
@@ -1918,6 +1972,15 @@
     "org": "성균관대학교산학협력단",
     "amount": 3621200,
     "site": "ebiz4u"
+  },
+  {
+    "date": "2025-07",
+    "title": "온라인 신용카드 매출",
+    "product": "",
+    "org": "온라인·기타",
+    "amount": 1844700,
+    "site": "online",
+    "settled": true
   },
   {
     "date": "2025-06",
