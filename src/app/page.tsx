@@ -2,9 +2,63 @@
 import { useState, useEffect } from 'react';
 import PerformanceModal from './PerformanceModal';
 import dynamic from 'next/dynamic';
+import invoices from '../data/invoices.json';
 
 // 공고 데이터가 커서 캘린더를 열 때만 내려받는다.
 const BidCalendarModal = dynamic(() => import('./BidCalendarModal'), { ssr: false });
+
+// 연도별 매출 실적(백만원). 실적 팝업과 같은 세금계산서 데이터라 함께 갱신된다.
+const actualSales = invoices.reduce<Record<string, number>>((sum, item) => {
+  const year = item.date.slice(0, 4);
+  sum[year] = (sum[year] ?? 0) + item.amount / 1e6;
+  return sum;
+}, {});
+
+type Plan = { year: string; sales: number; cost: number; profit: number };
+
+function PlanTable({ rows, profitLabel, profitClass }: { rows: Plan[]; profitLabel: string; profitClass: string }) {
+  return (
+    <>
+      <div className="overflow-x-auto">
+        <table className="w-full text-white/80 text-xs sm:text-sm tabular-nums whitespace-nowrap">
+          <thead>
+            <tr className="border-b border-white/20">
+              <th className="text-left px-1 py-2 sm:p-2">연도</th>
+              <th className="text-right px-1 py-2 sm:p-2">매출 계획</th>
+              <th className="text-right px-1 py-2 sm:p-2">매출 실적</th>
+              <th className="text-right px-1 py-2 sm:p-2">달성률</th>
+              <th className="text-right px-1 py-2 sm:p-2">비용 계획</th>
+              <th className="text-right px-1 py-2 sm:p-2">{profitLabel}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const actual = actualSales[row.year];
+              const rate = actual === undefined ? undefined : (actual / row.sales) * 100;
+              return (
+                <tr key={row.year} className="border-b border-white/10">
+                  <td className="px-1 py-2 sm:p-2 font-bold text-green-400">{row.year}</td>
+                  <td className="px-1 py-2 sm:p-2 text-right">{row.sales.toLocaleString('ko-KR')}</td>
+                  <td className="px-1 py-2 sm:p-2 text-right font-bold text-white">
+                    {actual === undefined ? '-' : Math.round(actual).toLocaleString('ko-KR')}
+                  </td>
+                  <td className={`px-1 py-2 sm:p-2 text-right font-bold ${rate !== undefined && rate >= 100 ? 'text-green-400' : 'text-orange-300'}`}>
+                    {rate === undefined ? '-' : `${Math.round(rate)}%`}
+                  </td>
+                  <td className="px-1 py-2 sm:p-2 text-right">{row.cost.toLocaleString('ko-KR')}</td>
+                  <td className={`px-1 py-2 sm:p-2 text-right ${profitClass}`}>{row.profit}%</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-white/50 text-xs mt-2">
+        단위: 백만원. 실적은 세금계산서 작성일 기준(부가세 포함)이며, 비용과 이익률은 당초 계획입니다.
+      </p>
+    </>
+  );
+}
 
 export default function Home() {
   const [showPlanModal, setShowPlanModal] = useState(false);
@@ -931,70 +985,36 @@ export default function Home() {
               </div>
 
               {/* Right Section: 중장기 사업목표 */}
-              <div className="space-y-8">
+              <div className="space-y-8 min-w-0">
                 <h3 className="text-3xl font-bold text-white mb-6">중장기 사업목표</h3>
                 
                 {/* 창업초기(예비포함) */}
                 <div className="p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
                   <h4 className="text-xl font-bold text-white mb-4">창업초기(예비포함)</h4>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-white/80 text-sm">
-                      <thead>
-                        <tr className="border-b border-white/20">
-                          <th className="text-left p-2">연도</th>
-                          <th className="text-left p-2">매출(백만원)</th>
-                          <th className="text-left p-2">비용(백만원)</th>
-                          <th className="text-left p-2">이익률(%)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {[
-                          { year: "2024", sales: 100, cost: 173, profit: -73 },
-                          { year: "2025", sales: 500, cost: 755, profit: -51 },
-                          { year: "2026", sales: 1500, cost: 1524, profit: -1.6 }
-                        ].map((item, index) => (
-                          <tr key={index} className="border-b border-white/10">
-                            <td className="p-2 font-bold text-green-400">{item.year}</td>
-                            <td className="p-2">{item.sales}</td>
-                            <td className="p-2">{item.cost}</td>
-                            <td className="p-2 text-red-400">{item.profit}%</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  <PlanTable
+                    profitLabel="이익률(%)"
+                    profitClass="text-red-400"
+                    rows={[
+                      { year: "2024", sales: 100, cost: 173, profit: -73 },
+                      { year: "2025", sales: 500, cost: 755, profit: -51 },
+                      { year: "2026", sales: 1500, cost: 1524, profit: -1.6 }
+                    ]}
+                  />
                 </div>
 
                 {/* 창업성장기 */}
                 <div className="p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10">
                   <h4 className="text-xl font-bold text-white mb-4">창업성장기</h4>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-white/80 text-sm">
-                      <thead>
-                        <tr className="border-b border-white/20">
-                          <th className="text-left p-2">연도</th>
-                          <th className="text-left p-2">매출(백만원)</th>
-                          <th className="text-left p-2">비용(백만원)</th>
-                          <th className="text-left p-2">영업이익률(%)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {[
-                          { year: "2027", sales: 5000, cost: 4104, profit: 17.92 },
-                          { year: "2028", sales: 10000, cost: 7507, profit: 24.93 },
-                          { year: "2029", sales: 20000, cost: 13508, profit: 32.46 },
-                          { year: "2030", sales: 30000, cost: 20239, profit: 32.42 }
-                        ].map((item, index) => (
-                          <tr key={index} className="border-b border-white/10">
-                            <td className="p-2 font-bold text-green-400">{item.year}</td>
-                            <td className="p-2">{item.sales}</td>
-                            <td className="p-2">{item.cost}</td>
-                            <td className="p-2 text-green-400">{item.profit}%</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  <PlanTable
+                    profitLabel="영업이익률(%)"
+                    profitClass="text-green-400"
+                    rows={[
+                      { year: "2027", sales: 5000, cost: 4104, profit: 17.92 },
+                      { year: "2028", sales: 10000, cost: 7507, profit: 24.93 },
+                      { year: "2029", sales: 20000, cost: 13508, profit: 32.46 },
+                      { year: "2030", sales: 30000, cost: 20239, profit: 32.42 }
+                    ]}
+                  />
                 </div>
 
                                       {/* 재무 성과 차트 */}
