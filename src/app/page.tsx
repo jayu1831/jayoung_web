@@ -15,11 +15,14 @@ const actualSales = invoices.reduce<Record<string, number>>((sum, item) => {
   return sum;
 }, {});
 
-// 국세청 표준재무제표(부가세 제외, 원). 비용 = 매출원가 + 판매비와관리비 + 영업외비용. 새 결산이 나오면 추가한다.
-const financials: Record<string, { cost: number; revenue: number; netIncome: number }> = {
-  '2024': { cost: 81264780 + 118833838 + 14256328, revenue: 142236093, netIncome: -66346399 },
-  '2025': { cost: 532960343 + 244429577 + 11789873, revenue: 787384489, netIncome: 1082095 },
+// 국세청 표준재무제표(부가세 제외, 원). 비용 = 매출액 − 당기순이익 (영업외수익·비용 반영). 새 결산이 나오면 추가한다.
+const closedYears = {
+  '2024': { revenue: 142236093, netIncome: -66346399 },
+  '2025': { revenue: 787384489, netIncome: 1082095 },
 };
+const financials: Record<string, { cost: number; revenue: number; netIncome: number }> = Object.fromEntries(
+  Object.entries(closedYears).map(([year, v]) => [year, { ...v, cost: v.revenue - v.netIncome }]),
+);
 
 type Plan = { year: string; sales: number; cost: number; profit: number };
 
@@ -133,7 +136,8 @@ function ClosedPlanTable({ rows }: { rows: Plan[] }) {
       </table>
       <p className="text-white/50 text-xs mt-2">
         단위: 백만원. 매출 실적은 세금계산서 작성일 기준(부가세 포함)입니다. 비용·이익률 실적은 국세청 표준재무제표
-        기준(부가세 제외, 이익률 = 당기순이익 ÷ 매출액)이며, 2026년은 결산 전입니다.
+        기준(부가세 제외, 비용 = 매출액 − 당기순이익, 이익률 = 당기순이익 ÷ 매출액)이라 매출 실적과 직접 빼면 이익이 맞지 않습니다.
+        2026년은 결산 전입니다.
       </p>
     </>
   );
@@ -1200,7 +1204,7 @@ export default function Home() {
                 </div>
                 <p className="text-white/50 text-xs mt-3">
                   단위: 백만원. 그림마다 눈금이 다릅니다. 매출 실적은 세금계산서 기준(부가세 포함), 비용 실적은 표준재무제표
-                  기준(부가세 제외)이며 2026년 비용은 결산 전입니다.
+                  기준(부가세 제외, 매출액 − 당기순이익)이며 2026년 비용은 결산 전입니다.
                 </p>
               </div>
             </div>
