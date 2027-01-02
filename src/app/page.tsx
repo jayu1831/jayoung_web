@@ -1072,6 +1072,7 @@ export default function Home() {
               {/* Left Section: 중장기 주요사업 추진계획 */}
               <div className="space-y-8">
                 <h3 className="text-3xl font-bold text-white mb-6">중장기 주요사업 추진계획</h3>
+                <a href="/business-plan" className="inline-block rounded-full border border-white/30 px-5 py-2 text-sm text-white hover:bg-white/10">📄 사업계획서 (비밀번호 필요)</a>
                 <div className="overflow-x-auto">
                   <table className="w-full text-white/80 text-sm">
                     <thead>
