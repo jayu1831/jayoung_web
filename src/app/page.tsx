@@ -544,7 +544,7 @@ export default function Home() {
               <h3 className="text-3xl font-bold text-white mb-6">비전</h3>
                 <p className="text-white/70 leading-relaxed text-lg">
                   체계적인 전략과 비전수립<br/>
-                  2020년 IPO 추진.
+                  2030년 IPO 추진.
                 </p>
             </div>
             <div 
