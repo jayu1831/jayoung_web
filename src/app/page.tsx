@@ -967,7 +967,7 @@ export default function Home() {
                 <ul className="space-y-4 text-white/80 text-lg">
                   <li className="flex items-start space-x-3">
                     <span className="text-pink-400 text-xl">06.</span>
-                    <span>공장임대 (IOT묘듈과 판넬제작을 위한 임대공장 설립)</span>
+                    <span>공장임대 (IoT 모듈과 판넬제작을 위한 임대공장 설립)</span>
                   </li>
                   <li className="flex items-start space-x-3">
                     <span className="text-pink-400 text-xl">09.</span>
@@ -1039,7 +1039,7 @@ export default function Home() {
                 <ul className="space-y-4 text-white/80 text-lg">
                   <li className="flex items-start space-x-3">
                     <span className="text-red-400 text-xl">03.</span>
-                    <span>아기아기콘 200억 육성사업 (매칭투자 20억 유치)</span>
+                    <span>아기유니콘 200 육성사업 (매칭투자 20억 유치)</span>
                   </li>
                   <li className="flex items-start space-x-3">
                     <span className="text-red-400 text-xl">12.</span>
@@ -1084,26 +1084,29 @@ export default function Home() {
                     </thead>
                     <tbody className="space-y-2">
                       {[
-                        { no: 1, content: "예비창업패키지", period: "2024.04 ~ 2024.12", detail: "예비창업자(1년, 최대 1억)" },
-                        { no: 2, content: "법인설립", period: "2024.05", detail: "신규직원 1명 채용" },
-                        { no: 3, content: "지적재산권 등록", period: "2024.06", detail: "자본금(50,000,000원)" },
-                        { no: 4, content: "중소기업 정책자금", period: "2024.08", detail: "특허, 소프트웨어저작권 등록" },
-                        { no: 5, content: "기업부설연구소 설립", period: "2025.03", detail: "중소기업 정책자금 (1차)" },
-                        { no: 6, content: "공장임대계약", period: "2025.06", detail: "기업부설연구소 설립" },
-                        { no: 7, content: "인증획득", period: "2025.09", detail: "IoT 모듈 생산을 위한 공장임대" },
-                        { no: 8, content: "창업성장기술개발", period: "2025.12", detail: "인증획득 (성능인증)" },
-                        { no: 9, content: "스케일업 TIPS 프로그램", period: "2026.06", detail: "창업성장기술개발 (1차)" },
-                        { no: 10, content: "공장설립", period: "2026.09", detail: "스케일업 TIPS 프로그램" },
-                        { no: 11, content: "아기유니콘 200육성사업", period: "2026.12", detail: "공장설립 (자체공장)" },
-                        { no: 12, content: "IPO 준비", period: "2027.03 ~ 2027.12", detail: "아기유니콘 200육성사업" },
-                        { no: 13, content: "창업성장기술개발 (2차)", period: "2028.12", detail: "IPO 준비" },
-                        { no: 14, content: "성과공유제", period: "2029.03 ~ 2029.12", detail: "창업성장기술개발 (2차)" },
-                        { no: 15, content: "전문건설업 면허", period: "2030.12", detail: "성과공유제" },
-                        { no: 16, content: "조달우수획득", period: "2027.12", detail: "전문건설업 면허획득" },
-                        { no: 17, content: "공장매입", period: "2029.12", detail: "조달우수획득" },
-                        { no: 18, content: "매칭투자 유치", period: "2029.03", detail: "공장매입" },
-                        { no: 19, content: "코스탁등록 준비", period: "2030.03", detail: "매칭투자 20억 유치" },
-                        { no: 20, content: "IPO 완료", period: "2030.12", detail: "코스탁등록을 위한 준비" }
+                        { no: 1, content: "예비창업패키지", period: "2024.04 ~ 2024.12", detail: "예비창업자 (1년, 최대 1억 원)" },
+                        { no: 2, content: "법인설립", period: "2024.04", detail: "자본금 1억 6천만 원" },
+                        { no: 3, content: "기업부설연구소 설립", period: "2024.05", detail: "-" },
+                        { no: 4, content: "G밸리 협약", period: "2024.06", detail: "서울경제진흥원" },
+                        { no: 5, content: "Agri-ESG Innovation 협약", period: "2024.08", detail: "서울창조경제혁신센터" },
+                        { no: 6, content: "초기창업패키지", period: "2025.03", detail: "창업중심대학 (1년, 1억 원)" },
+                        { no: 7, content: "특허·소프트웨어저작권 등록", period: "2025.06", detail: "중소기업 IP 프로그램 활용" },
+                        { no: 8, content: "중소기업 정책자금 (1차)", period: "2025.09", detail: "창업기반지원자금 5억 원" },
+                        { no: 9, content: "기업부설연구소 전담인력 확보", period: "2025.12", detail: "전담인원 2명" },
+                        { no: 10, content: "공장임대", period: "2026.06", detail: "IoT 모듈·판넬 제작" },
+                        { no: 11, content: "중소기업 정책자금 (2차)", period: "2026.09", detail: "개발기술사업화자금 5억 원" },
+                        { no: 12, content: "성능인증 획득", period: "2026.12", detail: "조달청 수의계약 교두보" },
+                        { no: 13, content: "창업도약패키지", period: "2027.03", detail: "창업중심대학 (1년, 3억 원)" },
+                        { no: 14, content: "창업성장기술개발 (1차)", period: "2027", detail: "R&D (2~3년)" },
+                        { no: 15, content: "전문건설업 면허 (기계설비)", period: "2027", detail: "-" },
+                        { no: 16, content: "조달우수 획득", period: "2027.12", detail: "관급공사 수의계약 활용" },
+                        { no: 17, content: "창업성장기술개발 (2차)", period: "2028.03", detail: "R&D (2~3년)" },
+                        { no: 18, content: "성과공유제", period: "2028.06", detail: "대·중소기업 공동목표 성과공유" },
+                        { no: 19, content: "전문건설업 면허 (정보통신업)", period: "2028.12", detail: "-" },
+                        { no: 20, content: "스케일업 TIPS 프로그램", period: "2029.03", detail: "매칭투자 20억 원" },
+                        { no: 21, content: "공장 매입", period: "2029.12", detail: "제품 양산용 자체공장" },
+                        { no: 22, content: "아기유니콘 200 육성사업", period: "2030.03", detail: "매칭투자 20억 원" },
+                        { no: 23, content: "IPO 준비", period: "2030.12", detail: "투자유치 준비" }
                       ].map((item, index) => (
                         <tr key={index} className="border-b border-white/10 hover:bg-white/5">
                           <td className="p-3 font-bold text-purple-400">{item.no}</td>
@@ -1115,6 +1118,38 @@ export default function Home() {
                     </tbody>
                   </table>
                 </div>
+
+                <h3 className="text-2xl font-bold text-white pt-4">투자유치 계획</h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-white/80 text-sm">
+                    <thead>
+                      <tr className="border-b border-white/20">
+                        <th className="text-left p-3">시기</th>
+                        <th className="text-left p-3">단계</th>
+                        <th className="text-left p-3">투자유치</th>
+                        <th className="text-left p-3">주요 목표</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        ["2029.03", "스케일업 TIPS 프로그램", "매칭투자 20억 원", "사업 확장"],
+                        ["2029.12", "공장 매입", "-", "제품 양산용 자체공장 확보"],
+                        ["2030.03", "아기유니콘 200 육성사업", "매칭투자 20억 원", "성장 가속"],
+                        ["2030.12", "IPO 준비", "투자유치 준비", "상장 추진"],
+                      ].map(([period, stage, amount, goal]) => (
+                        <tr key={period} className="border-b border-white/10 hover:bg-white/5">
+                          <td className="p-3 text-blue-400">{period}</td>
+                          <td className="p-3">{stage}</td>
+                          <td className="p-3 font-bold text-purple-400">{amount}</td>
+                          <td className="p-3 text-white/60">{goal}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-white/50 text-xs">
+                  매칭투자 목표 합계 40억 원(2029~2030년). 계획이며 선정 결과와 시장 상황에 따라 달라질 수 있습니다.
+                </p>
               </div>
 
               {/* Right Section: 중장기 사업목표 */}
