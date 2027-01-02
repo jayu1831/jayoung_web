@@ -1118,38 +1118,6 @@ export default function Home() {
                     </tbody>
                   </table>
                 </div>
-
-                <h3 className="text-2xl font-bold text-white pt-4">투자유치 계획</h3>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-white/80 text-sm">
-                    <thead>
-                      <tr className="border-b border-white/20">
-                        <th className="text-left p-3">시기</th>
-                        <th className="text-left p-3">단계</th>
-                        <th className="text-left p-3">투자유치</th>
-                        <th className="text-left p-3">주요 목표</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        ["2029.03", "스케일업 TIPS 프로그램", "매칭투자 20억 원", "사업 확장"],
-                        ["2029.12", "공장 매입", "-", "제품 양산용 자체공장 확보"],
-                        ["2030.03", "아기유니콘 200 육성사업", "매칭투자 20억 원", "성장 가속"],
-                        ["2030.12", "IPO 준비", "투자유치 준비", "상장 추진"],
-                      ].map(([period, stage, amount, goal]) => (
-                        <tr key={period} className="border-b border-white/10 hover:bg-white/5">
-                          <td className="p-3 text-blue-400">{period}</td>
-                          <td className="p-3">{stage}</td>
-                          <td className="p-3 font-bold text-purple-400">{amount}</td>
-                          <td className="p-3 text-white/60">{goal}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="text-white/50 text-xs">
-                  매칭투자 목표 합계 40억 원(2029~2030년). 계획이며 선정 결과와 시장 상황에 따라 달라질 수 있습니다.
-                </p>
               </div>
 
               {/* Right Section: 중장기 사업목표 */}
